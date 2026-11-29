@@ -231,6 +231,8 @@ struct GeneralPane: View
                     Text("settings.general.backup-date-format")
                 }
                 
+                // TODO: Enable this in the next major release
+                /*
                 LabeledContent
                 {
                     Picker(selection: $appearance) {
@@ -246,6 +248,7 @@ struct GeneralPane: View
                 } label: {
                     Text("settings.general.appearance")
                 }
+                 */
             }
         }
     }
