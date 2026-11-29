@@ -1264,7 +1264,7 @@
         "cs": {
           "stringUnit": {
             "state": "translated",
-            "value": "Načítání nejoblíbenějších balíčků… "
+            "value": "Načítání nejoblíbenějších balíčků…"
           }
         },
         "de": {
@@ -4131,7 +4131,7 @@
         "cs": {
           "stringUnit": {
             "state": "translated",
-            "value": "© %@ David Bureš a přispěvatelé"
+            "value": "© %@ RIKIDAR d.o.o. a přispěvatelé"
           }
         },
         "de": {
@@ -4255,7 +4255,7 @@
         "cs": {
           "stringUnit": {
             "state": "translated",
-            "value": "© %lld David Bureš a přispěvatelé"
+            "value": "© %lld RIKIDAR d.o.o a přispěvatelé"
           }
         },
         "de": {
@@ -4378,7 +4378,7 @@
       "localizations": {
         "cs": {
           "stringUnit": {
-            "state": "new",
+            "state": "translated",
             "value": "[EULA](https://corkmac.app/legal/documents/en/PrivacyPolicy.docx)"
           }
         },
@@ -5125,7 +5125,7 @@
         "cs": {
           "stringUnit": {
             "state": "translated",
-            "value": "[Zásady ochrany osobních údajů](https://corkmac.app/privacy-cs.html)"
+            "value": "[Zásady ochrany osobních údajů](https://corkmac.app/legal/documents/en/PrivacyPolicy.docx)"
           }
         },
         "de": {
@@ -5248,8 +5248,8 @@
       "localizations": {
         "cs": {
           "stringUnit": {
-            "state": "new",
-            "value": "[Terms of Service](https://corkmac.app/legal/documents/en/PrivacyPolicy.docx)"
+            "state": "translated",
+            "value": "[Podmínky používání](https://corkmac.app/legal/documents/en/PrivacyPolicy.docx)"
           }
         },
         "de": {
@@ -93887,8 +93887,8 @@
       "localizations": {
         "cs": {
           "stringUnit": {
-            "state": "new",
-            "value": "Appearance:"
+            "state": "translated",
+            "value": "Vzhled:"
           }
         },
         "de": {
@@ -94011,8 +94011,8 @@
       "localizations": {
         "cs": {
           "stringUnit": {
-            "state": "new",
-            "value": "Dark"
+            "state": "translated",
+            "value": "Tmavý"
           }
         },
         "de": {
@@ -94135,8 +94135,8 @@
       "localizations": {
         "cs": {
           "stringUnit": {
-            "state": "new",
-            "value": "Light"
+            "state": "translated",
+            "value": "Světlý"
           }
         },
         "de": {
@@ -94259,8 +94259,8 @@
       "localizations": {
         "cs": {
           "stringUnit": {
-            "state": "new",
-            "value": "System"
+            "state": "translated",
+            "value": "Automatický"
           }
         },
         "de": {
@@ -99346,8 +99346,8 @@
       "localizations": {
         "cs": {
           "stringUnit": {
-            "state": "new",
-            "value": "Expand list of outdated packages by default"
+            "state": "translated",
+            "value": "Automaticky otevírat seznam zastaralých balíčků"
           }
         },
         "de": {
