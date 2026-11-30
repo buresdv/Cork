@@ -4131,7 +4131,7 @@
         "cs": {
           "stringUnit": {
             "state": "translated",
-            "value": "© %@ RIKIDAR d.o.o. a přispěvatelé"
+            "value": "© %@ RIKIDAR d.o.o. a přispěvatelé\nVyvinul David Bureš"
           }
         },
         "de": {
@@ -4255,7 +4255,7 @@
         "cs": {
           "stringUnit": {
             "state": "translated",
-            "value": "© %lld RIKIDAR d.o.o a přispěvatelé"
+            "value": "© %lld RIKIDAR d.o.o a přispěvatelé\nVyvinul David Bureš"
           }
         },
         "de": {
@@ -74778,7 +74778,7 @@
         "cs": {
           "stringUnit": {
             "state": "translated",
-            "value": "Nastavme si Cork"
+            "value": "Nastavme si Cork."
           }
         },
         "de": {
@@ -75774,7 +75774,7 @@
         "cs": {
           "stringUnit": {
             "state": "translated",
-            "value": "Karanténa chrání váš Mac před viry.\nPokud aplikaci sami z karantény odstraníte, jste plně zodpovědní za to, co s vašim systémem udělá."
+            "value": "Karanténa chrání váš Mac před viry.\\nPokud aplikaci sami z karantény odstraníte, jste plně zodpovědní za to, co s vašim systémem udělá."
           }
         },
         "de": {
@@ -109575,7 +109575,7 @@
               "other": {
                 "stringUnit": {
                   "state": "translated",
-                  "value": "Homebrew 报告了 %@ 个自身的问题"
+                  "value": "Homebrew 报告了 %lld 个自身的问题"
                 }
               }
             }
