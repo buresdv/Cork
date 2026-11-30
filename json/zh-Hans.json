@@ -854,6 +854,7 @@
   "start-page.cached-downloads.description": "这些文件是已完成安装的软件包残留，它们可以被安全地移除。",
   "start-page.cached-downloads.graph.other-smaller-packages": "其他",
   "start-page.cached-downloads.graph.size": "下载缓存大小",
+  "start-page.homebrew-warnings.encountered.%lld.warnings.title_one": "Homebrew 报告了 %lld 个自身的问题",
   "start-page.homebrew-warnings.encountered.%lld.warnings.title_other": "Homebrew 报告了 %lld 个自身的问题",
   "start-page.installed-casks.count-%lld_other": "已安装 %lld 个 Cask",
   "start-page.installed-casks.description": "Cask 是有图形界面的软件包",
