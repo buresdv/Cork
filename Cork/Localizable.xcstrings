@@ -41993,6 +41993,9 @@
     "debug.action.insert-debug-element-into-outdated-package-tracker" : {
 
     },
+    "debug.action.insert-debug-warning-into-warnings-tracker" : {
+
+    },
     "debug.action.licensing" : {
       "localizations" : {
         "cs" : {
@@ -42116,6 +42119,9 @@
           }
         }
       }
+    },
+    "debug.action.packages" : {
+
     },
     "debug.action.reset-license-state" : {
       "localizations" : {

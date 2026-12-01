@@ -29,6 +29,7 @@ struct CorkApp: App
     @InjectedObservable(\.navigationManager) var navigationManager
     @InjectedObservable(\.brewfileManager) var brewfileManager: BrewfileManager
     @InjectedObservable(\.outdatedPackagesTracker) var outdatedPackagesTracker: OutdatedPackagesTracker
+    @InjectedObservable(\.warningsTracker) var warningsTracker: WarningsTracker
 
     @State var brewPackagesTracker: BrewPackagesTracker = .init()
     @State var tapTracker: TapTracker = .init()
@@ -649,6 +650,18 @@ struct CorkApp: App
             }
         } label: {
             Text("debug.action.ui")
+        }
+        
+        Menu
+        {
+            Button
+            {
+                warningsTracker.insertWarning(warningToInsert: .standardError(.init(rawOutput: "DEBUG WARNING \(Int.random(in: 1...100))")))
+            } label: {
+                Text("debug.action.insert-debug-warning-into-warnings-tracker")
+            }
+        } label: {
+            Text("debug.action.packages")
         }
     }
 
