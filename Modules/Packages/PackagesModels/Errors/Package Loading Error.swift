@@ -29,6 +29,9 @@ public extension BrewPackage
         /// The package root folder exists, but the package itself doesn't have any versions
         case packageDoesNotHaveAnyVersionsInstalled(packageURL: URL)
         
+        /// The package got broken due to an interrupted update process
+        case packageGotBrokenDuringUpdating(packageURL: URL)
+        
         /// A folder that should have contained the package is not actually a folder
         case packageIsNotAFolder(String, packageURL: URL)
         
@@ -59,6 +62,9 @@ public extension BrewPackage
                 
             case .packageDoesNotHaveAnyVersionsInstalled(let packageURL):
                 return String(localized: "error.package-loading.\(packageURL.packageNameFromURL())-does-not-have-any-versions-installed")
+                
+            case .packageGotBrokenDuringUpdating(let packageURL):
+                return String(localized: "error.package-loading.package-\(packageURL.packageNameFromURL())-broke-during-updating")
 
             case .packageIsNotAFolder(let string, _):
                 return String(localized: "error.package-loading.\(string)-not-a-folder", comment: "Package folder in this context means a folder that encloses package versions. Every package has its own folder, and this error occurs when the provided URL does not point to a folder that encloses package versions")

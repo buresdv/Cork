@@ -140,6 +140,17 @@ public struct BrewPackage: Identifiable, Equatable, Hashable, Codable, Sendable,
                 return .init(systemName: "cursor.rays")
             }
         }
+        
+        /// Icon for when something goes wrong with the type
+        public var iconForFailures: Image
+        {
+            switch self {
+            case .formula:
+                return .init("custom.terminal.badge.xmark")
+            case .cask:
+                return .init("custom.cursor.rays.badge.xmark")
+            }
+        }
 
         /// Parent folder for this package type
         public var parentFolder: URL

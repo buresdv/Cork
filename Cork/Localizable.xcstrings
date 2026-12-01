@@ -49955,6 +49955,16 @@
         }
       }
     },
+    "error.package-loading.package-%@-broke-during-updating" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Package %@ got broken by a failed update process"
+          }
+        }
+      }
+    },
     "error.package-loading.standard-error-not-empty.%@" : {
       "localizations" : {
         "cs" : {

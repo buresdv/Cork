@@ -21,11 +21,12 @@ struct LoadingErrorsBox: View
     {
         if !brewPackagesTracker.unsuccessfullyLoadedFormulaeErrors.isEmpty
         {
-            GroupBoxHeadlineGroupWithArbitraryImageAndContent(image: .init("custom.terminal.badge.xmark"))
+            GroupBoxHeadlineGroupWithArbitraryImageAndContent(image: BrewPackage.PackageType.formula.iconForFailures)
             {
                 VStack(alignment: .leading, spacing: 5)
                 {
                     Text("start-page.unloaded-formulae.count-\(brewPackagesTracker.unsuccessfullyLoadedFormulaeErrors.count)")
+                        .font(.headline)
                     
                     DisclosureGroup(isExpanded: $isFormulaeGroupExpanded)
                     {
@@ -33,23 +34,23 @@ struct LoadingErrorsBox: View
                         { error in
                             BrokenPackageListRow(error: error)
                         }
-                        .listStyle(.bordered)
+                        .listStyle(.bordered(alternatesRowBackgrounds: true))
                     } label: {
                         Text(isFormulaeGroupExpanded ? "action.hide" : "action.show")
-                            .font(.subheadline)
                     }
-                    .disclosureGroupStyle(NoPadding())
+                    .betterDisclosureGroupStyle()
                 }
             }
         }
         
         if !brewPackagesTracker.unsuccessfullyLoadedCasksErrors.isEmpty
         {
-            GroupBoxHeadlineGroupWithArbitraryImageAndContent(image: .init("custom.macwindow.badge.xmark"))
+            GroupBoxHeadlineGroupWithArbitraryImageAndContent(image: BrewPackage.PackageType.cask.iconForFailures)
             {
                 VStack(alignment: .leading, spacing: 5)
                 {
                     Text("start-page.unloaded-casks.count-\(brewPackagesTracker.unsuccessfullyLoadedCasksErrors.count)")
+                        .font(.headline)
                     
                     DisclosureGroup(isExpanded: $isCasksGroupExpanded)
                     {
@@ -57,12 +58,11 @@ struct LoadingErrorsBox: View
                         { error in
                             BrokenPackageListRow(error: error)
                         }
-                        .listStyle(.bordered)
+                        .listStyle(.bordered(alternatesRowBackgrounds: true))
                     } label: {
                         Text(isCasksGroupExpanded ? "action.hide" : "action.show")
-                            .font(.subheadline)
                     }
-                    .disclosureGroupStyle(NoPadding())
+                    .betterDisclosureGroupStyle()
                 }
             }
         }

@@ -54,6 +54,8 @@ struct BrokenPackageListRow: View
             
         case .numberOLoadedPackagesDosNotMatchNumberOfPackageFolders:
             EmptyView()
+        case .packageGotBrokenDuringUpdating(let packageURL):
+            showReinstallSheetButton(packageNameToReinstall: packageURL.packageNameFromURL())
         }
     }
     
