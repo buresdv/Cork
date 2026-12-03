@@ -41993,6 +41993,9 @@
     "debug.action.insert-debug-element-into-outdated-package-tracker" : {
 
     },
+    "debug.action.insert-debug-warning-into-warnings-tracker" : {
+
+    },
     "debug.action.licensing" : {
       "localizations" : {
         "cs" : {
@@ -42116,6 +42119,9 @@
           }
         }
       }
+    },
+    "debug.action.packages" : {
+
     },
     "debug.action.reset-license-state" : {
       "localizations" : {
@@ -49945,6 +49951,16 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "部分套件因內部錯誤而無法載入"
+          }
+        }
+      }
+    },
+    "error.package-loading.package-%@-broke-during-updating" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Package %@ got broken by a failed update process"
           }
         }
       }

@@ -404,6 +404,7 @@
   "error.package-loading.last-path-component-of-checked-package-url-is-folder-containing-packages-itself.formulae": "The specified path points to the Formulae folder itself, not a package.\nYour Homebrew is broken, this is not a Cork issue",
   "error.package-loading.no-terminal-output-returned": "Homebrew didn't respond",
   "error.package-loading.number-of-loaded-poackages-does-not-match-number-of-package-folders": "Some packages were not loaded due to an internal error",
+  "error.package-loading.package-%@-broke-during-updating": "Package %@ got broken by a failed update process",
   "error.package-loading.standard-error-not-empty.%@": "Homebrew returned JSON with the following error:\n%@",
   "error.package-retrieval.uuid.could-not-find-any-packages-in-tracker": "Could not find any package with the provided UUID in the package tracker",
   "error.package-synchronization.returned-nil": "Package synchronization failed",
