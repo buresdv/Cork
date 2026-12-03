@@ -36,7 +36,7 @@ struct PackageListItem: View
             components.append(Text(Image(systemName: "pin.fill")))
         }
 
-        if isPackageOutdated
+        if isPackageOutdated && !packageItem.isPinned
         {
             components.append(Text(Image(systemName: "clock")))
         }

@@ -36,13 +36,15 @@ struct PackageDetailHeaderComplex: View
                 )
                 .font(.title)
 
-                if let dynamicPinnedStatus = brewPackagesTracker.successfullyLoadedFormulae.filter({ $0.id == package.id }).first
+                let dynamicPackageFromTracker: BrewPackage? = brewPackagesTracker.successfullyLoadedFormulae
+                    .first(where: { $0.id == package.id })
+                    ?? brewPackagesTracker.successfullyLoadedCasks
+                    .first(where: { $0.id == package.id })
+
+                if dynamicPackageFromTracker?.isPinned == true
                 {
-                    if dynamicPinnedStatus.isPinned
-                    {
-                        Image(systemName: "pin.fill")
-                            .help("package-details.pinned.help-\(package.name(withPrecision: .precise))")
-                    }
+                    Image(systemName: "pin.fill")
+                        .help("package-details.pinned.help-\(package.name(withPrecision: .precise))")
                 }
             }
 
