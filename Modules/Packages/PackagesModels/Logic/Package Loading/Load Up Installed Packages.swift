@@ -105,7 +105,7 @@ private extension BrewPackagesTracker
 
             AppConstants.shared.logger.debug("Loaded contents of folder: \(urlsInParentFolder)")
 
-            let namesOfPinnedPackages: Set<String>? = await getNamesOfPinnedPackagesDuringLoading()
+            let namesOfPinnedPackages: Set<PinnedPackageName> = await getNamesOfPinnedPackagesDuringLoading()
 
             let namesOfTaggedPackages: Set<String>? = try? await getNamesOfTaggedPackages()
 
@@ -179,7 +179,7 @@ private extension BrewPackagesTracker
     /// - Returns: A parsed package of the ``BrewPackage`` type
     func loadInstalledPackage(
         packageURL: URL,
-        namesOfPinnedPackages: Set<String>?,
+        namesOfPinnedPackages: Set<PinnedPackageName>,
         namesOfTaggedPackages: Set<String>?
     ) async -> Result<BrewPackage, BrewPackage.PackageLoadingError>
     {
@@ -229,7 +229,7 @@ private extension BrewPackagesTracker
                     return .failure(.packageGotBrokenDuringUpdating(packageURL: packageURL))
                 }
             }
-            
+
             AppConstants.shared.logger.debug("Package \(packageURL.lastPathComponent) has these versions available: \(versionURLs.map { $0.absoluteString }.joined(separator: ", "))")
 
             do
@@ -242,22 +242,8 @@ private extension BrewPackagesTracker
 
                 /// Check whether the package is among the pinned packages
                 /// If there was a failure during the loading of pinned packages, returns `false`
-                let isPackagePinned: Bool = {
-                    guard let namesOfPinnedPackages
-                    else
-                    {
-                        return false
-                    }
-
-                    if namesOfPinnedPackages.contains(packageName)
-                    {
-                        return true
-                    }
-                    else
-                    {
-                        return false
-                    }
-                }()
+                let isPackagePinned: Bool = namesOfPinnedPackages.contains(.formula(name: packageName))
+                    || namesOfPinnedPackages.contains(.cask(name: packageName))
 
                 /// Check whether the package is among the tagged packages
                 /// If there is a failure during the loading of tagged package, returns `false`
@@ -363,17 +349,45 @@ private extension BrewPackagesTracker
         }
     }
 
-    private func getNamesOfPinnedPackagesDuringLoading() async -> Set<String>?
+    enum PinnedPackageName: Hashable
     {
-        // MARK: - Getting pinned packages
+        case formula(name: String)
+        case cask(name: String)
+    }
 
-        guard let pinnedPackagesPath: URL = AppConstants.shared.pinnedPackagesPath
-        else
+    private func getNamesOfPinnedPackagesDuringLoading() async -> Set<PinnedPackageName>
+    {
+        var consolidatedPinnedPackages: Set<PinnedPackageName> = .init()
+
+        // MARK: - Pinned Formulae
+
+        if let pinnedFormulaePath = AppConstants.shared.pinnedPackagesPath.formulaePath
         {
-            return nil
+            consolidatedPinnedPackages = consolidatedPinnedPackages.union(Set(
+                await self.getNamesOfPinnedPackages(
+                    atPinnedPackagesPath: pinnedFormulaePath).map
+                { packageName in
+                    PinnedPackageName.formula(name: packageName)
+                }))
         }
 
-        return await self.getNamesOfPinnedPackages(atPinnedPackagesPath: pinnedPackagesPath)
+        // MARK: - Pinned Casks
+
+        if let pinnedCasksPath = AppConstants.shared.pinnedPackagesPath.casksPath
+        {
+            consolidatedPinnedPackages = consolidatedPinnedPackages.union(
+                Set(
+                    await self.getNamesOfPinnedPackages(atPinnedPackagesPath: pinnedCasksPath).map
+                    { packageName in
+                        PinnedPackageName.cask(name: packageName)
+                    }
+                )
+            )
+        }
+
+        // MARK: - Return
+
+        return consolidatedPinnedPackages
     }
 }
 

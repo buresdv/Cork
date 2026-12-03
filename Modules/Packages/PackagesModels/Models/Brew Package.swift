@@ -323,7 +323,14 @@ public struct BrewPackage: Identifiable, Equatable, Hashable, Codable, Sendable,
             }
         }
 
-        guard let pinnedPackagesPath: URL = AppConstants.shared.pinnedPackagesPath
+        /// Retrieve the right path for the pacage type
+        guard let pinnedPackagesPath: URL = switch self.type
+        {
+        case .formula:
+            AppConstants.shared.pinnedPackagesPath.formulaePath
+        case .cask:
+            AppConstants.shared.pinnedPackagesPath.casksPath
+        }
         else
         {
             /// If there was only pinned package left, it got correctly unpinned, but then the folder was deleted, so this `guard` got tripped and made it seem like the proces failed, because the whole folder gets deleted after the last package gets unpinned

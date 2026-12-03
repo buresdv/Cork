@@ -166,22 +166,53 @@ public struct AppConstants: Sendable
     
     public let homebrewVariablesPath: URL
     
+    public class PinnedPackagesPathResult
+    {
+        public var formulaePath: URL?
+        public var casksPath: URL?
+        
+        public init()
+        {
+            self.formulaePath = nil
+            self.casksPath = nil
+        }
+    }
+    
     /// Folder that contains symlinks pinned packages
     ///
     /// If no package is pinned, this folder doesn't exist. However, if this is not a computed property, we can only know whether this folder exists at app start. Therefore, we need this property to be re-computed every time to make sure that the folder exists when we want to read whether a particular package is pinned, and not just whether it existed when we started the app.
-    public var pinnedPackagesPath: URL? {
-        let expectedPathToPinnedPackagesFolder: URL = self.homebrewVariablesPath.appending(component: "pinned")
+    public var pinnedPackagesPath: PinnedPackagesPathResult
+    {
+        let expectedPathToPinnedFormulaeFolder: URL = self.homebrewVariablesPath.appending(component: "pinned")
         
-        if FileManager.default.fileExists(atPath: expectedPathToPinnedPackagesFolder.path)
+        let expectedPathToPinnedCasksFolder: URL = self.homebrewVariablesPath.appending(component: "pinned_casks")
+        
+        let pinnedPackagesFolderDiscoveryResult: PinnedPackagesPathResult = .init()
+        
+        // MARK: - Formulae
+        if FileManager.default.fileExists(atPath: expectedPathToPinnedFormulaeFolder.path)
         {
-            self.logger.debug("Recomputed the presence of pinned packages database folder with result: EXISTS")
-            return expectedPathToPinnedPackagesFolder
+            self.logger.debug("Recomputed the presence of pinned formulae database folder with result: EXISTS")
+            pinnedPackagesFolderDiscoveryResult.formulaePath = expectedPathToPinnedFormulaeFolder
         }
         else
         {
-            self.logger.debug("Recomputed the presence of pinned packages database folder with result: DOES NOT EXIST")
-            return nil
+            self.logger.debug("Recomputed the presence of pinned formulae database folder with result: DOES NOT EXIST")
         }
+        
+        // MARK: - Casks
+        if FileManager.default.fileExists(atPath: expectedPathToPinnedCasksFolder.path)
+        {
+            self.logger.debug("Recomputed the presence of pinned casks database folder with result: EXISTS")
+            pinnedPackagesFolderDiscoveryResult.casksPath = expectedPathToPinnedCasksFolder
+        }
+        else
+        {
+            self.logger.debug("Recomputed the presence of pinned casks database folder with result: DOES NOT EXIST")
+        }
+        
+        // MARK: - Return
+        return pinnedPackagesFolderDiscoveryResult
     }
     
     // MARK: - Terminal
