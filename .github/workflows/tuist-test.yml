@@ -14,12 +14,10 @@ on:
       - "**.swift"
 jobs:
   test:
-    runs-on: macos-26
+    runs-on: xcode-27
     steps:
       - uses: actions/checkout@v6
       - uses: jdx/mise-action@v4
-      - name: Select Xcode
-        run: sudo xcode-select -switch /Applications/Xcode_27.app
       - name: Fix plugins
         run: defaults write com.apple.dt.Xcode IDESkipPackagePluginFingerprintValidatation -bool YES
       - run: tuist install
