@@ -76,6 +76,8 @@ public extension OutdatedPackagesTracker
         
         let allOutdatedPackages: Set<OutdatedPackage> = outdatedPackagesNonGreedy.union(difference)
         
+        AppConstants.shared.logger.debug("All outdated packages: \(allOutdatedPackages.map({ $0.package.name(withPrecision: .precise) })) - \(allOutdatedPackages.count)")
+        
         self.outdatedPackages = await allOutdatedPackages.subtracting(self.getOutdatedPackagesThatArePinned(brewPackagesTracker: brewPackagesTracker, loadedOutdatedPackages: allOutdatedPackages))
     }
 
@@ -164,8 +166,14 @@ public extension OutdatedPackagesTracker
     ) async -> Set<OutdatedPackage>
     {
         let pinnedFormulaeNames: Set<BrewPackageName> = Set(await brewPackagesTracker.successfullyLoadedFormulae.filter({ $0.isPinned }).map({ $0.getCompletePackageName() }))
+        
+        let pinnedCasksNames: Set<BrewPackageName> = Set(await brewPackagesTracker.successfullyLoadedCasks.filter({ $0.isPinned }).map({ $0.getCompletePackageName() }))
 
-        return loadedOutdatedPackages.filter({ pinnedFormulaeNames.contains($0.package.getCompletePackageName()) })
+        let consolidatedPinnedOutdatedPackages = loadedOutdatedPackages.filter({ pinnedFormulaeNames.contains($0.package.getCompletePackageName()) }).union(loadedOutdatedPackages.filter({ pinnedCasksNames.contains($0.package.getCompletePackageName()) }))
+        
+        AppConstants.shared.logger.debug("Consolidated pinned outdated packages: \(consolidatedPinnedOutdatedPackages.map({ $0.package.name(withPrecision: .precise) }))")
+        
+        return consolidatedPinnedOutdatedPackages
     }
 
     // MARK: - Helper functions
