@@ -19,18 +19,15 @@ struct PinUnpinButton: View
     
     var body: some View
     {
-        if package.type == .formula
+        AsyncButton
         {
-            AsyncButton
-            {
-                await package.performPinnedStatusChangeAction(appState: appState, brewPackagesTracker: brewPackagesTracker)
-            } label: {
-                let labelText: LocalizedStringKey = package.isPinned ? "package-details.action.unpin-version-\(package.versions.formatted(.list(type: .and)))" : "package-details.action.pin-version-\(package.versions.formatted(.list(type: .and)))"
-                
-                Label(labelText, systemImage: "pin.fill")
-            }
-            .asyncButtonStyle(.leading)
-            .disabledWhenLoading()
+            await package.performPinnedStatusChangeAction(appState: appState, brewPackagesTracker: brewPackagesTracker)
+        } label: {
+            let labelText: LocalizedStringKey = package.isPinned ? "package-details.action.unpin-version-\(package.versions.formatted(.list(type: .and)))" : "package-details.action.pin-version-\(package.versions.formatted(.list(type: .and)))"
+            
+            Label(labelText, systemImage: "pin.fill")
         }
+        .asyncButtonStyle(.leading)
+        .disabledWhenLoading()
     }
 }

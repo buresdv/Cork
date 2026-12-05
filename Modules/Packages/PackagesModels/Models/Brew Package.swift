@@ -303,7 +303,9 @@ public struct BrewPackage: Identifiable, Equatable, Hashable, Codable, Sendable,
     public func performPinnedStatusChangeAction(appState: AppState, brewPackagesTracker: BrewPackagesTracker) async
     {
         /// We need to get the number of packages that were pinned before the action, because if there's only one and it gets unpinned, the whole folder with pinned packages is deleted - therefore, there would be a bug where unpinning the last package would make it seem like the whole process failed
-        async let numberOfPinnedPackagesBeforePinChangeAction: Int = await brewPackagesTracker.successfullyLoadedFormulae.filter { $0.isPinned }.count
+        async let numberOfPinnedFormulaeBeforePinChangeAction: Int = await brewPackagesTracker.successfullyLoadedFormulae.filter { $0.isPinned }.count
+        
+        async let numberOfPinnedCasksBeforePinChangeAction: Int = await brewPackagesTracker.successfullyLoadedCasks.filter { $0.isPinned }.count
 
         if self.isPinned
         {
@@ -323,38 +325,22 @@ public struct BrewPackage: Identifiable, Equatable, Hashable, Codable, Sendable,
             }
         }
 
-        /// Retrieve the right path for the pacage type
-        guard let pinnedPackagesPath: URL = switch self.type
+        if let pinnedFormulaePath = AppConstants.shared.pinnedPackagesPath.formulaePath
         {
-        case .formula:
-            AppConstants.shared.pinnedPackagesPath.formulaePath
-        case .cask:
-            AppConstants.shared.pinnedPackagesPath.casksPath
+            await brewPackagesTracker.applyPinnedStatus(pinnedStatusApplicationType: .changePins(forNamesOfPinnedPackages: brewPackagesTracker.getNamesOfPinnedPackages(atPinnedPackagesPath: pinnedFormulaePath)))
         }
-        else
+        else {
+            AppConstants.shared.logger.debug("No Formulae left to pin - reset")
+            await brewPackagesTracker.applyPinnedStatus(pinnedStatusApplicationType: .clear(forPinnedTrackerOfPackageType: .formula))
+        }
+        
+        if let pinnedCasksPath = AppConstants.shared.pinnedPackagesPath.casksPath
         {
-            /// If there was only pinned package left, it got correctly unpinned, but then the folder was deleted, so this `guard` got tripped and made it seem like the proces failed, because the whole folder gets deleted after the last package gets unpinned
-            /// Therefore, in this case, we just say that there are no packages left to be pinned
-            /// We also have to capture this variable
-            let numberOfPinnedPackagesBeforePinChangeAction: Int = await numberOfPinnedPackagesBeforePinChangeAction
-
-            AppConstants.shared.logger.debug("Tripped condition for the pinned packages missing. Number of pinned packages before the pin change action: \(numberOfPinnedPackagesBeforePinChangeAction)")
-
-            if numberOfPinnedPackagesBeforePinChangeAction == 1
-            {
-                await brewPackagesTracker.applyPinnedStatus(namesOfPinnedPackages: .init())
-
-                return
-            }
-            else
-            {
-                await appState.showAlert(errorToShow: .couldNotAssociateAnyPackageWithProvidedPackageUUID)
-
-                return
-            }
+            await brewPackagesTracker.applyPinnedStatus(pinnedStatusApplicationType: .changePins(forNamesOfPinnedPackages: brewPackagesTracker.getNamesOfPinnedPackages(atPinnedPackagesPath: pinnedCasksPath)))
+        } else {
+            AppConstants.shared.logger.debug("No Casks left to pin - reset")
+            await brewPackagesTracker.applyPinnedStatus(pinnedStatusApplicationType: .clear(forPinnedTrackerOfPackageType: .cask))
         }
-
-        await brewPackagesTracker.applyPinnedStatus(namesOfPinnedPackages: brewPackagesTracker.getNamesOfPinnedPackages(atPinnedPackagesPath: pinnedPackagesPath))
     }
 
     public mutating func changeBeingModifiedStatus(to setState: Bool? = nil)
