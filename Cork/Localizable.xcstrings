@@ -4250,6 +4250,16 @@
         }
       }
     },
+    "about.spirytus-embedded-%@" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Spirytus Embedded v. %@"
+          }
+        }
+      }
+    },
     "about.terms-of-service" : {
       "localizations" : {
         "cs" : {

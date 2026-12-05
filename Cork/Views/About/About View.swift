@@ -97,6 +97,8 @@ struct AboutView: View
         )
     ]
 
+    private var embeddedSpirytusVersion: String = "0.3.1"
+    
     @State private var isPackageGroupExpanded: Bool = false
     @State private var isContributorGroupExpanded: Bool = false
     @State private var isTranslatorGroupExpanded: Bool = false
@@ -117,6 +119,9 @@ struct AboutView: View
                         .font(.title)
                     Text("about.version-\(NSApplication.appVersion!)-\(NSApplication.buildVersion!)")
                         .font(.caption)
+                    
+                    Text("about.spirytus-embedded-\(embeddedSpirytusVersion)")
+                        .font(.caption2)
                 }
 
                 Text("about.copyright-\(String(Calendar.current.component(.year, from: .now)))")
