@@ -41863,7 +41863,13 @@
         }
       }
     },
+    "DEBUG: Pin with Spirytus" : {
+
+    },
     "DEBUG: Unexpected missing string" : {
+
+    },
+    "DEBUG: Unpin with Spirytus" : {
 
     },
     "debug.action.activate-demo" : {

@@ -11,10 +11,10 @@ import Charts
 import CorkShared
 import CorkTerminalFunctions
 import DavidFoundation
+import FactoryKit
 import Foundation
 import SwiftData
 import SwiftUI
-import FactoryKit
 
 /// A representation of the loaded ``BrewPackage``s
 /// Includes packages that were loaded properly, along those whose loading failed
@@ -75,9 +75,9 @@ public struct BrewPackage: Identifiable, Equatable, Hashable, Codable, Sendable,
     public var internalName: BrewPackageName
 
     public var type: PackageType
-    
+
     public var displayableType: BrewPackage.PackageType? { type }
-    
+
     public var isTagged: Bool = false
 
     public var isPinned: Bool
@@ -129,22 +129,24 @@ public struct BrewPackage: Identifiable, Equatable, Hashable, Codable, Sendable,
                 return "package-details.type.cask"
             }
         }
-        
+
         /// Icon for the package type
         public var icon: Image
         {
-            switch self {
+            switch self
+            {
             case .formula:
                 return .init(systemName: "apple.terminal")
             case .cask:
                 return .init(systemName: "cursor.rays")
             }
         }
-        
+
         /// Icon for when something goes wrong with the type
         public var iconForFailures: Image
         {
-            switch self {
+            switch self
+            {
             case .formula:
                 return .init("custom.terminal.badge.xmark")
             case .cask:
@@ -161,6 +163,20 @@ public struct BrewPackage: Identifiable, Equatable, Hashable, Codable, Sendable,
                 return AppConstants.shared.brewCellarPath
             case .cask:
                 return AppConstants.shared.brewCaskPath
+            }
+        }
+
+        /// Folder where this package is SUPPOSED to be pinned to
+        ///
+        /// For accessing the actual folder, use the var on ``AppConstants``
+        public var expectedPinsPath: URL
+        {
+            switch self
+            {
+            case .formula:
+                return AppConstants.shared.homebrewVariablesPath.appending(component: "pinned")
+            case .cask:
+                return AppConstants.shared.homebrewVariablesPath.appending(component: "pinned_casks")
             }
         }
 
@@ -200,7 +216,7 @@ public struct BrewPackage: Identifiable, Equatable, Hashable, Codable, Sendable,
 
         /// Includes the base name and the bound version, if one exists
         case precise
-        
+
         /// Includes the bound version, mimicking the name view
         case inlineFormatted
     }
@@ -300,13 +316,8 @@ public struct BrewPackage: Identifiable, Equatable, Hashable, Codable, Sendable,
     /// Perform a pinned status change in Homebrew.
     ///
     /// For changing the pinned status of the package in the UI, use the function ``changePinnedStatus(to:)``
-    public func performPinnedStatusChangeAction(appState: AppState, brewPackagesTracker: BrewPackagesTracker) async
+    public func performPinnedStatusChangeAction(appState _: AppState, brewPackagesTracker: BrewPackagesTracker) async
     {
-        /// We need to get the number of packages that were pinned before the action, because if there's only one and it gets unpinned, the whole folder with pinned packages is deleted - therefore, there would be a bug where unpinning the last package would make it seem like the whole process failed
-        async let numberOfPinnedFormulaeBeforePinChangeAction: Int = await brewPackagesTracker.successfullyLoadedFormulae.filter { $0.isPinned }.count
-        
-        async let numberOfPinnedCasksBeforePinChangeAction: Int = await brewPackagesTracker.successfullyLoadedCasks.filter { $0.isPinned }.count
-
         if self.isPinned
         {
             let pinResult: [TerminalOutput] = await shellNonStreaming(AppConstants.shared.brewExecutablePath, ["unpin", self.name(withPrecision: .precise)])
@@ -329,15 +340,18 @@ public struct BrewPackage: Identifiable, Equatable, Hashable, Codable, Sendable,
         {
             await brewPackagesTracker.applyPinnedStatus(pinnedStatusApplicationType: .changePins(forNamesOfPinnedPackages: brewPackagesTracker.getNamesOfPinnedPackages(atPinnedPackagesPath: pinnedFormulaePath)))
         }
-        else {
+        else
+        {
             AppConstants.shared.logger.debug("No Formulae left to pin - reset")
             await brewPackagesTracker.applyPinnedStatus(pinnedStatusApplicationType: .clear(forPinnedTrackerOfPackageType: .formula))
         }
-        
+
         if let pinnedCasksPath = AppConstants.shared.pinnedPackagesPath.casksPath
         {
             await brewPackagesTracker.applyPinnedStatus(pinnedStatusApplicationType: .changePins(forNamesOfPinnedPackages: brewPackagesTracker.getNamesOfPinnedPackages(atPinnedPackagesPath: pinnedCasksPath)))
-        } else {
+        }
+        else
+        {
             AppConstants.shared.logger.debug("No Casks left to pin - reset")
             await brewPackagesTracker.applyPinnedStatus(pinnedStatusApplicationType: .clear(forPinnedTrackerOfPackageType: .cask))
         }
@@ -417,7 +431,7 @@ public struct BrewPackage: Identifiable, Equatable, Hashable, Codable, Sendable,
     {
         PreviewPackageButton(packageToPreview: .init(fromFullPackage: self))
     }
-    
+
     @MainActor
     public func doubleClickAction() async
     {
@@ -426,7 +440,7 @@ public struct BrewPackage: Identifiable, Equatable, Hashable, Codable, Sendable,
             Container.shared.navigationManager.resolve().openedScreen = .package(package: self)
         }
     }
-    
+
     @ViewBuilder
     public var openDetailForSelfButton: some View
     {
@@ -437,16 +451,45 @@ public struct BrewPackage: Identifiable, Equatable, Hashable, Codable, Sendable,
         else
         {
             #if DEBUG
-            Text(String("DEBUG: Detail for self button not available for packages that are not installed"))
+                Text(String("DEBUG: Detail for self button not available for packages that are not installed"))
             #endif
         }
     }
-    
+
     // TODO: Implement the "Reveal in Finder" button in a reusable way
     @ViewBuilder
     public var revealSelfInFinderButton: some View
     {
         EmptyView()
+    }
+}
+
+public extension BrewPackage
+{
+    func getInstallDateForInstalledVersions() async -> [(version: String, installDate: Date)]
+    {
+        var consolidatedVersionsWithInstallDates: [(version: String, installDate: Date)] = .init()
+        
+        guard let packageURL = self.url else {
+            return .init()
+        }
+        
+        for version in self.versions
+        {
+            let attr = try? FileManager.default.attributesOfItem(atPath: packageURL.appending(component: version).path)
+            
+            if let attr
+            {
+                let installDate: Date? = attr[FileAttributeKey.creationDate] as? Date
+                
+                if let installDate
+                {
+                    consolidatedVersionsWithInstallDates.append((version: version, installDate: installDate))
+                }
+            }
+        }
+        
+        return consolidatedVersionsWithInstallDates
     }
 }
 

@@ -40,6 +40,10 @@ struct SidebarContextMenu: View
         UpdatePackageButton(packageToUpdate: package)
         
         PinUnpinButton(package: package)
+        
+        #if DEBUG
+        SpirytusPinUnpinButton(package: package)
+        #endif
 
         Divider()
 
