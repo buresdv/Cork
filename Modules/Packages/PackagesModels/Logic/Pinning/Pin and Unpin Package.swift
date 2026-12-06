@@ -157,14 +157,6 @@ public extension BrewPackagesTracker
                 do
                 {
                     try FileManager.default.removeItem(at: symlinkPaths.origin)
-
-                    do {
-                        try await deleteContainingFolderIfNeeded(forPackage: dynamicPackage)
-                    } catch let folderDeletionError {
-                        appConstants.logger.error("Couldn't delete containing folder for pins: \(folderDeletionError.localizedDescription)")
-                        
-                        throw PinUnpinActionError.UnpinActionError.implemented(.couldNotDeleteFolder(at: dynamicPackage.type.expectedPinsPath, error: folderDeletionError.localizedDescription))
-                    }
                     
                     self.updatePackageInPlace(dynamicPackage)
                     { modifiablePackage in
@@ -195,6 +187,14 @@ public extension BrewPackagesTracker
             catch let symlinkPathDiscoveryError
             {
                 throw symlinkPathDiscoveryError
+            }
+            
+            do {
+                try await deleteContainingFolderIfNeeded(forPackage: dynamicPackage)
+            } catch let folderDeletionError {
+                appConstants.logger.error("Couldn't delete containing folder for pins: \(folderDeletionError.localizedDescription)")
+                
+                throw PinUnpinActionError.UnpinActionError.implemented(.couldNotDeleteFolder(at: dynamicPackage.type.expectedPinsPath, error: folderDeletionError.localizedDescription))
             }
         }
     }
@@ -261,7 +261,11 @@ public extension BrewPackagesTracker
     {
         let folderForPackageType: URL = package.type.expectedPinsPath
 
-        if try FileManager.default.contentsOfDirectory(at: folderForPackageType, includingPropertiesForKeys: [.isSymbolicLinkKey]).isEmpty
+        let contentsOfPinsDirectory: [URL] = try FileManager.default.contentsOfDirectory(at: folderForPackageType, includingPropertiesForKeys: [.isSymbolicLinkKey], options: .skipsHiddenFiles)
+        
+        appConstants.logger.debug("Contents of pin directory: \(contentsOfPinsDirectory)")
+        
+        if contentsOfPinsDirectory.isEmpty
         {
             appConstants.logger.debug("There is nothing in the pinned folder - will delete the folder")
             try FileManager.default.removeItem(at: folderForPackageType)
