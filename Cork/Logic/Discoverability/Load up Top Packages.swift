@@ -106,6 +106,7 @@ extension TopPackagesTracker
                             installedOn: nil,
                             versions: .init(),
                             url: nil,
+                            executableURL: nil,
                             sizeInBytes: nil,
                             downloadCount: normalizedDownloadNumber
                         )
@@ -170,6 +171,7 @@ extension TopPackagesTracker
                             installedOn: nil,
                             versions: .init(),
                             url: nil,
+                            executableURL: nil,
                             sizeInBytes: nil,
                             downloadCount: normalizedDownloadNumber
                         )

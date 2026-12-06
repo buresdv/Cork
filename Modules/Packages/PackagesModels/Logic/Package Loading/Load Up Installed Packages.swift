@@ -282,8 +282,7 @@ private extension BrewPackagesTracker
                     }
                 }()
 
-                /// Resolve path to the actual executable for casks, and the path to the currently linked folder for formulae
-                let finalExecutableURL: URL = await
+                let finalURL: URL =
                 {
                     switch packageURL.packageType
                     {
@@ -291,8 +290,21 @@ private extension BrewPackagesTracker
                         AppConstants.shared.logger.debug("Package is formula, will use the Cellar URL (\(packageURL))")
                         return packageURL
                     case .cask:
+                        return urlToVersionUsedForDeterminingActualExecutableLocation.deletingLastPathComponent()
+                    }
+                }()
+                
+                /// Resolve path to the actual executable for casks, and the path to the currently linked folder for formulae
+                let finalExecutableURL: URL? = await
+                {
+                    switch packageURL.packageType
+                    {
+                    case .formula:
+                        AppConstants.shared.logger.debug("Package is formula, doesn't have an executable (\(packageURL))")
+                        return nil
+                    case .cask:
 
-                        AppConstants.shared.logger.debug("Package is Cask, will try to discover the actual URL")
+                        AppConstants.shared.logger.debug("Package is Cask, will try to discover the actual executable URL")
 
                         let urlToActualExecutable: URL = await urlToVersionUsedForDeterminingActualExecutableLocation.getUrlToActualCaskExecutable()
 
@@ -327,7 +339,8 @@ private extension BrewPackagesTracker
                         isPinned: isPackagePinned,
                         installedOn: packageURL.creationDate,
                         versions: versionNamesForPackage,
-                        url: finalExecutableURL,
+                        url: finalURL,
+                        executableURL: finalExecutableURL,
                         installedIntentionally: wasPackageInstalledIntentionally,
                         sizeInBytes: packageSize,
                         downloadCount: nil

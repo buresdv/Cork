@@ -100,6 +100,8 @@ public extension BrewPackagesTracker
             }
             catch let folderCreationError
             {
+                appConstants.logger.error("Couldn't create folder for pinning: \(folderCreationError.localizedDescription)")
+                
                 throw PinUnpinActionError.PinActionError.implemented(.couldNotCreateFolder(at: dynamicPackage.type.expectedPinsPath, error: folderCreationError.localizedDescription))
             }
 
@@ -124,6 +126,8 @@ public extension BrewPackagesTracker
                 }
                 catch let pinSymlinkCreationError
                 {
+                    appConstants.logger.error("Couldn't create symlink for formula: \(pinSymlinkCreationError.localizedDescription)")
+                    
                     throw PinUnpinActionError.PinActionError.implemented(.couldNotCreatePinSymlink(error: pinSymlinkCreationError.localizedDescription))
                 }
 
@@ -139,6 +143,8 @@ public extension BrewPackagesTracker
                 }
                 catch let pinSymlinkCreationError
                 {
+                    appConstants.logger.error("Couldn't create symlink for cask: \(pinSymlinkCreationError.localizedDescription)")
+                    
                     throw PinUnpinActionError.PinActionError.implemented(.couldNotCreatePinSymlink(error: pinSymlinkCreationError.localizedDescription))
                 }
             }
@@ -155,6 +161,8 @@ public extension BrewPackagesTracker
                     do {
                         try await deleteContainingFolderIfNeeded(forPackage: dynamicPackage)
                     } catch let folderDeletionError {
+                        appConstants.logger.error("Couldn't delete containing folder for pins: \(folderDeletionError.localizedDescription)")
+                        
                         throw PinUnpinActionError.UnpinActionError.implemented(.couldNotDeleteFolder(at: dynamicPackage.type.expectedPinsPath, error: folderDeletionError.localizedDescription))
                     }
                     
@@ -165,7 +173,23 @@ public extension BrewPackagesTracker
                 }
                 catch let symlinkRemovalError
                 {
-                    throw PinUnpinActionError.UnpinActionError.implemented(.couldNotDeleteSymlink(error: symlinkRemovalError.localizedDescription))
+                    appConstants.logger.error("Couldn't remove symlink for pin - see if it was removed outside of Cork")
+                    
+                    // The symlink may have been removed by the user through the terminal - if it was, just remove the pin and don't even tell them
+                    
+                    if !FileManager.default.fileExists(atPath: symlinkPaths.origin.path) {
+                        appConstants.logger.info("Symlink doesn't exist anymore, just remove the pin state")
+                        
+                        self.updatePackageInPlace(dynamicPackage)
+                        { modifiablePackage in
+                            modifiablePackage.changePinnedStatus(to: .unpinned)
+                        }
+                    }
+                    else {
+                        appConstants.logger.error("Symlink still exists, actual error")
+                        
+                        throw PinUnpinActionError.UnpinActionError.implemented(.couldNotDeleteSymlink(error: symlinkRemovalError.localizedDescription))
+                    }
                 }
             }
             catch let symlinkPathDiscoveryError

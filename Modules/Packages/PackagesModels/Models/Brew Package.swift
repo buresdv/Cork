@@ -31,6 +31,7 @@ public struct BrewPackage: Identifiable, Equatable, Hashable, Codable, Sendable,
         installedOn: Date?,
         versions: [String],
         url: URL?,
+        executableURL: URL?,
         installedIntentionally: Bool? = nil,
         sizeInBytes: Int64?,
         downloadCount: Int?
@@ -44,6 +45,7 @@ public struct BrewPackage: Identifiable, Equatable, Hashable, Codable, Sendable,
         self.installedOn = installedOn
         self.versions = versions
         self.url = url
+        self.executableURL = executableURL
         self.installedIntentionally = self.type == .cask ? true : installedIntentionally ?? false // If the package is cask, it was installed intentionally. If it's a formula, check if an override was provided, and if not, set it to false
         self.sizeInBytes = sizeInBytes
         self.downloadCount = downloadCount
@@ -65,6 +67,7 @@ public struct BrewPackage: Identifiable, Equatable, Hashable, Codable, Sendable,
         self.installedOn = nil
         self.versions = .init()
         self.url = .init(string: "")
+        self.executableURL = nil
         self.installedIntentionally = false
         self.sizeInBytes = 0
         self.downloadCount = 0
@@ -85,7 +88,11 @@ public struct BrewPackage: Identifiable, Equatable, Hashable, Codable, Sendable,
     public var installedOn: Date?
     public let versions: [String]
 
+    /// URL to the package in the Homebrew folder
     public let url: URL?
+    
+    /// URL for a Cask's executable, if it has one
+    public let executableURL: URL?
 
     public var installedIntentionally: Bool
 
@@ -506,6 +513,7 @@ public extension BrewPackage
             installedOn: minimalPackage.installedOn,
             versions: [],
             url: nil,
+            executableURL: nil,
             sizeInBytes: nil,
             downloadCount: nil
         )

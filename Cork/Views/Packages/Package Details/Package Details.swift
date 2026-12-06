@@ -185,10 +185,10 @@ struct PackageDetailView: View, Sendable, DismissablePane
             {
                 AppConstants.shared.logger.info("Package is cask, will see what the app's location is for url \(package.url as NSObject?)")
                 
-                if let packageURL = package.url
+                if let executableURL = package.executableURL
                 {
-                    AppConstants.shared.logger.info("Will try to load app icon for URL \(packageURL)")
-                    caskExecutable = try? .init(from: packageURL)
+                    AppConstants.shared.logger.info("Will try to load app icon for URL \(executableURL)")
+                    caskExecutable = try? .init(from: executableURL)
                 }
             }
             else
