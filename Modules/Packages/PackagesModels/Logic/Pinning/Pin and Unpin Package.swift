@@ -32,6 +32,7 @@ public enum PinUnpinActionError: LocalizedError
             case couldNotDeleteFolder(at: URL, error: String)
             case couldNotDeterminePathsForUnpinning(error: String)
             case couldNotDeleteSymlink(error: String)
+            case triedToDeleteSomethingThatWasNotSymlink(atSymlinkSource: URL)
         }
 
         case implemented(ImplementedError)
@@ -156,6 +157,13 @@ public extension BrewPackagesTracker
 
                 do
                 {
+                    guard (symlinkPaths.origin.isSymlink() != nil) == true else
+                    {
+                        appConstants.logger.error("Tried to remove something that was not a symlink during unpinning at \(symlinkPaths.origin)")
+                        
+                        throw PinUnpinActionError.UnpinActionError.implemented(.triedToDeleteSomethingThatWasNotSymlink(atSymlinkSource: symlinkPaths.origin))
+                    }
+                    
                     try FileManager.default.removeItem(at: symlinkPaths.origin)
                     
                     self.updatePackageInPlace(dynamicPackage)
