@@ -84,7 +84,6 @@ struct PackageListItem: View
             }
             .badge(badgeView)
             .transition(.push(from: .trailing))
-            .animation(.easeInOut, value: badgeView)
             #if hasAttribute(bouncy)
                 .animation(.bouncy, value: packageItem.isTagged)
             #else

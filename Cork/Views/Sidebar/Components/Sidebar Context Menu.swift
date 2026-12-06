@@ -41,9 +41,7 @@ struct SidebarContextMenu: View
         
         PinUnpinButton(package: package)
         
-        #if DEBUG
         SpirytusPinUnpinButton(package: package)
-        #endif
 
         Divider()
 
