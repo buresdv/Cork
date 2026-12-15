@@ -13361,6 +13361,46 @@
         }
       }
     },
+    "action.package-remanants.remove-remnant-of-package-%@.confirmation.title" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Remove files left over by broken package %@?"
+          }
+        }
+      }
+    },
+    "action.package-remnants.remove-remnant" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Remove leftover files"
+          }
+        }
+      }
+    },
+    "action.package-remnants.remove-remnant.explanation" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "This action will uninstall the package, then remove all leftover files.\nYou can install the package again later.\nThis action cannot be undone."
+          }
+        }
+      }
+    },
+    "action.package-remnants.reveal-remnant-in-finder" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Reveal broken package in Finder"
+          }
+        }
+      }
+    },
     "action.preview-env-variables" : {
       "localizations" : {
         "cs" : {
@@ -14475,6 +14515,17 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "重新載入服務"
+          }
+        }
+      }
+    },
+    "action.remove-package-remnant" : {
+      "extractionState" : "stale",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Remove leftover package files"
           }
         }
       }

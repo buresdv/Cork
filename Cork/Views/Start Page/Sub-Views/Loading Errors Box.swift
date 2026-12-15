@@ -32,7 +32,7 @@ struct LoadingErrorsBox: View
                     {
                         List(brewPackagesTracker.unsuccessfullyLoadedFormulaeErrors)
                         { error in
-                            BrokenPackageListRow(error: error)
+                            BrokenPackageListRow(error: error, packageType: .formula)
                         }
                         .listStyle(.bordered(alternatesRowBackgrounds: true))
                     } label: {
@@ -56,7 +56,7 @@ struct LoadingErrorsBox: View
                     {
                         List(brewPackagesTracker.unsuccessfullyLoadedCasksErrors)
                         { error in
-                            BrokenPackageListRow(error: error)
+                            BrokenPackageListRow(error: error, packageType: .cask)
                         }
                         .listStyle(.bordered(alternatesRowBackgrounds: true))
                     } label: {
