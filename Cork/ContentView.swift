@@ -492,10 +492,13 @@ private extension View
                 case .couldNotCreateCorkMetadataFile:
                     RestartCorkButton()
 
-                case .installedPackageHasNoVersions(let corruptedPackageName):
+                case .installedPackageHasNoVersions(let corruptedPackageName, let packageURL):
                     Button
                     {
-                        view.corruptedPackage = .init(name: corruptedPackageName)
+                        view.corruptedPackage = .init(
+                            name: corruptedPackageName,
+                            url: packageURL
+                        )
                     } label: {
                         Text("action.repair-\(corruptedPackageName)")
                     }

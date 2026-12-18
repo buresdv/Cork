@@ -6,8 +6,9 @@
 //
 
 import Foundation
+import CorkTerminalFunctions
 
 enum PackageReinstallationStage
 {
-    case installing, finished
+    case installing, finished, failed(outputs: [TerminalOutput])
 }

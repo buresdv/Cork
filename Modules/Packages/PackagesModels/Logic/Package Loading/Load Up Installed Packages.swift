@@ -49,7 +49,7 @@ public extension BrewPackagesTracker
                 AppConstants.shared.logger.error("Failed while loading packages: Package \(packageURL.packageNameFromURL()) does not have any versions installed")
                 appState.showAlert(
                     errorToShow: .installedPackageHasNoVersions(
-                        corruptedPackageName: packageURL.packageNameFromURL()))
+                        corruptedPackageName: packageURL.packageNameFromURL(), packageURL: packageURL))
             case .packageIsNotAFolder(let offendingFile, let offendingFileURL):
                 AppConstants.shared.logger.error("Failed while loading packages: Package \(offendingFileURL.path()) is not a folder")
                 appState.showAlert(

@@ -116,11 +116,16 @@ struct BrokenPackageListRow: View
     }
     
     @ViewBuilder
-    func showReinstallSheetButton(packageNameToReinstall: String) -> some View
+    func showReinstallSheetButton(packageNameToReinstall: String, packageURL: URL) -> some View
     {
         Button
         {
-            appState.showSheet(ofType: .corruptedPackageFix(corruptedPackage: .init(name: packageNameToReinstall)))
+            appState.showSheet(ofType: .corruptedPackageFix(
+                corruptedPackage: .init(
+                    name: packageNameToReinstall,
+                    url: packageURL
+                ))
+            )
         } label: {
             Text("action.reinstall-package")
         }
@@ -145,7 +150,12 @@ struct BrokenPackageListRow: View
             removePackageRemnantButton(packageURL: packageURL)
 
         } primaryAction: {
-            appState.showSheet(ofType: .corruptedPackageFix(corruptedPackage: .init(name: packageURL.packageNameFromURL())))
+            appState.showSheet(ofType: .corruptedPackageFix(
+                corruptedPackage: .init(
+                    name: packageURL.packageNameFromURL(),
+                    url: packageURL
+                ))
+            )
         }
     }
 }
