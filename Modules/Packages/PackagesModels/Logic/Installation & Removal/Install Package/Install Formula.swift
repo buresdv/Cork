@@ -59,7 +59,30 @@ extension InstallationProgressTracker
                 {
                     AppConstants.shared.logger.info("Will get the dependencies!")
 
-                    let matchedDependencies: [String] = outputLine.rawOutput.matches(of: /(?m)^[^\s]+$/).map { String($0.output) }
+                    /// Expected output:
+                    /// ==> Would install 1 formula:
+                    /// fontforge 20251009_3 (5.8MB)
+                    /// ==> Would install 3 dependencies for fontforge:
+                    /// libspiro         20261208
+                    /// libuninameslist  20261216
+                    /// woff2            1.0.3
+                    /// ==> Would upgrade 9 dependencies for fontforge:
+                    /// glib         2.90.1 -> 2.90.2
+                    /// libx11       1.8.13 -> 1.8.14
+                    /// libxrender   0.9.12 -> 0.9.13
+                    /// xz           5.8.4  -> 5.8.5
+                    /// fribidi      1.0.17 -> 1.0.18
+                    /// harfbuzz     14.6.0 -> 15.2.0
+                    /// pango        1.58.2 -> 1.59.0
+                    /// sqlite       3.54.1 -> 3.55.0
+                    /// python@3.15  3.15.0 -> 3.15.3
+                    let matchedDependencies: [String] = outputLine.rawOutput
+                        .components(separatedBy: .newlines) // Split the thing into newlines
+                        .drop(while: { !$0.contains(/Would install \d+ dependencies for/) }) // Keep deleting until it encounters the line "Would install x dependencies for"
+                        .dropFirst() // Remove the line above from the lookup
+                        .prefix(while: { !$0.hasPrefix("==>") }) // Remove whatever is after "Would upgrade"
+                        .compactMap { $0.split(whereSeparator: \.isWhitespace).first } // Split by spacers in output & get package name & remove nil lines
+                        .map(String.init) // Substring to String
 
                     AppConstants.shared.logger.info("Got these dependencies: \(matchedDependencies)")
 
@@ -155,7 +178,6 @@ extension InstallationProgressTracker
                     }
                 }
 
-
             case .standardError(let errorLine):
                 AppConstants.shared.logger.error("Errored out: \(errorLine, privacy: .public)")
 
@@ -164,7 +186,8 @@ extension InstallationProgressTracker
                     AppConstants.shared.logger.warning("Install requires sudo")
 
                     installError = .implemented(.requiresSudoPassword)
-                } else if errorLine.rawOutput.contains("Fetching downloads for:") || errorLine.rawOutput.contains("Downloading bottle manifests")
+                }
+                else if errorLine.rawOutput.contains("Fetching downloads for:") || errorLine.rawOutput.contains("Downloading bottle manifests")
                 {
                     // This is duplicated in the standard cases verbatim because this line is sometimes in STDOUT, sometimes in STDERR
                     AppConstants.shared.logger.info("Will download package!")
@@ -181,13 +204,13 @@ extension InstallationProgressTracker
                     consolidatedUnimplementedOutput.append(.standardError(errorLine))
                 }
             }
-            
+
             switch self.installStage
             {
             case .formula(let standardCase):
                 AppConstants.shared.logger.debug("Will set under bar text to \(standardCase.stageDescription)")
                 self.installProgress.setText(to: .belowBar(standardCase.stageDescription))
-            case .cask(_):
+            case .cask:
                 return
             }
 

@@ -131,7 +131,7 @@ private extension TapTracker
     {
         let untapResult: [TerminalOutput] = await shellNonStreaming(appConstants.brewExecutablePath, ["untap", tapToRemove.name(withPrecision: .full)])
 
-        if untapResult.contains("Untapped", in: .standardOutputs, .standardErrors)
+        if untapResult.contains("Untapped", in: .standardOutputs, .standardErrors) || (untapResult.standardErrors.isEmpty && untapResult.standardOutputs.isEmpty)
         {
             appConstants.logger.info("\(TapTracker.TapRemovalPurpose.removeFromHomebrewAndTracker.description) of tap \(tapToRemove.name(withPrecision: .full), privacy: .public) was successful")
         }

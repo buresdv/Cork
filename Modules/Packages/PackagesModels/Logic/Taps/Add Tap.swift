@@ -58,7 +58,7 @@ public extension TapTracker
         if tappingOutputs.containsErrors
         {
             // If the outputs are empty, it means the tap is already added. No need to do anything
-            if !tappingOutputs.filter({ !$0.description.contains("Tapped") }).isEmpty
+            if !tappingOutputs.filter({ !$0.description.contains("Tapped") && !$0.description.contains("Tapping") && !$0.description.contains("Cloning into") }).isEmpty
             {
                 if tappingOutputs.contains("Repository not found", in: .standardErrors)
                 {
