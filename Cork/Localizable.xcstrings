@@ -161,7 +161,7 @@
         },
         "en-GB": {
           "stringUnit": {
-            "state": "new",
+            "state": "translated",
             "value": "%1$@ - %2$@"
           }
         },
@@ -227,7 +227,7 @@
         },
         "ru": {
           "stringUnit": {
-            "state": "new",
+            "state": "translated",
             "value": "%1$@ - %2$@"
           }
         },
@@ -285,7 +285,7 @@
         },
         "en-GB": {
           "stringUnit": {
-            "state": "new",
+            "state": "translated",
             "value": "%1$@ → %2$@"
           }
         },
@@ -351,7 +351,7 @@
         },
         "ru": {
           "stringUnit": {
-            "state": "new",
+            "state": "translated",
             "value": "%1$@ → %2$@"
           }
         },
@@ -409,7 +409,7 @@
         },
         "en-GB": {
           "stringUnit": {
-            "state": "new",
+            "state": "translated",
             "value": "%1$@/%2$@"
           }
         },
@@ -475,7 +475,7 @@
         },
         "ru": {
           "stringUnit": {
-            "state": "new",
+            "state": "translated",
             "value": "%1$@/%2$@"
           }
         },
@@ -4149,7 +4149,7 @@
         "en-GB": {
           "stringUnit": {
             "state": "translated",
-            "value": "© %@ David Bureš and contributors"
+            "value": "© %@ RIKIDAR d.o.o. and contributors\nDeveloped by David Bureš"
           }
         },
         "es-419": {
@@ -4273,7 +4273,7 @@
         "en-GB": {
           "stringUnit": {
             "state": "translated",
-            "value": "© %lld David Bureš and contributors"
+            "value": "© %lld RIKIDAR d.o.o. and contributors\nDeveloped by David Bureš"
           }
         },
         "es-419": {
@@ -4396,7 +4396,7 @@
         },
         "en-GB": {
           "stringUnit": {
-            "state": "new",
+            "state": "translated",
             "value": "[EULA](https://corkmac.app/legal/documents/en/PrivacyPolicy.docx)"
           }
         },
@@ -4462,8 +4462,8 @@
         },
         "ru": {
           "stringUnit": {
-            "state": "new",
-            "value": "[EULA](https://corkmac.app/legal/documents/en/PrivacyPolicy.docx)"
+            "state": "translated",
+            "value": "[Пользовательское соглашение (на английском)](https://corkmac.app/legal/documents/en/PrivacyPolicy.docx)"
           }
         },
         "sv": {
@@ -5143,7 +5143,7 @@
         "en-GB": {
           "stringUnit": {
             "state": "translated",
-            "value": "[Privacy policy](https://corkmac.app/privacy-en.html)"
+            "value": "[Privacy policy](https://corkmac.app/legal/documents/en/PrivacyPolicy.docx)"
           }
         },
         "es-419": {
@@ -5266,7 +5266,7 @@
         },
         "en-GB": {
           "stringUnit": {
-            "state": "new",
+            "state": "translated",
             "value": "[Terms of Service](https://corkmac.app/legal/documents/en/PrivacyPolicy.docx)"
           }
         },
@@ -5332,8 +5332,8 @@
         },
         "ru": {
           "stringUnit": {
-            "state": "new",
-            "value": "[Terms of Service](https://corkmac.app/legal/documents/en/PrivacyPolicy.docx)"
+            "state": "translated",
+            "value": "[Условия использования (на английском)](https://corkmac.app/legal/documents/en/PrivacyPolicy.docx)"
           }
         },
         "sv": {
@@ -9496,7 +9496,7 @@
         },
         "en-GB": {
           "stringUnit": {
-            "state": "new",
+            "state": "translated",
             "value": "Add"
           }
         },
@@ -9562,8 +9562,8 @@
         },
         "ru": {
           "stringUnit": {
-            "state": "new",
-            "value": "Add"
+            "state": "translated",
+            "value": "Добавить"
           }
         },
         "sv": {
@@ -10512,7 +10512,7 @@
         },
         "en-GB": {
           "stringUnit": {
-            "state": "new",
+            "state": "translated",
             "value": "Back"
           }
         },
@@ -10578,8 +10578,8 @@
         },
         "ru": {
           "stringUnit": {
-            "state": "new",
-            "value": "Back"
+            "state": "translated",
+            "value": "Назад"
           }
         },
         "sv": {
@@ -11629,7 +11629,7 @@
         },
         "en-GB": {
           "stringUnit": {
-            "state": "new",
+            "state": "translated",
             "value": "Continue"
           }
         },
@@ -11695,8 +11695,8 @@
         },
         "ru": {
           "stringUnit": {
-            "state": "new",
-            "value": "Continue"
+            "state": "translated",
+            "value": "Продолжить"
           }
         },
         "sv": {
@@ -12002,7 +12002,7 @@
         },
         "en-GB": {
           "stringUnit": {
-            "state": "new",
+            "state": "translated",
             "value": "Delete"
           }
         },
@@ -12068,8 +12068,8 @@
         },
         "ru": {
           "stringUnit": {
-            "state": "new",
-            "value": "Delete"
+            "state": "translated",
+            "value": "Удалить"
           }
         },
         "sv": {
@@ -12250,7 +12250,7 @@
         },
         "en-GB": {
           "stringUnit": {
-            "state": "new",
+            "state": "translated",
             "value": "Download…"
           }
         },
@@ -12499,7 +12499,7 @@
         },
         "en-GB": {
           "stringUnit": {
-            "state": "new",
+            "state": "translated",
             "value": "Fix permissions…"
           }
         },
@@ -13867,7 +13867,7 @@
         },
         "en-GB": {
           "stringUnit": {
-            "state": "new",
+            "state": "translated",
             "value": "Open System Settings"
           }
         },
@@ -14367,7 +14367,7 @@
         },
         "en-GB": {
           "stringUnit": {
-            "state": "new",
+            "state": "translated",
             "value": "Preview final environment…"
           }
         },
@@ -15485,7 +15485,7 @@
         },
         "en-GB": {
           "stringUnit": {
-            "state": "new",
+            "state": "translated",
             "value": "Remove quarantine…"
           }
         },
@@ -15609,7 +15609,7 @@
         },
         "en-GB": {
           "stringUnit": {
-            "state": "new",
+            "state": "translated",
             "value": "Remove %@ from quarantine"
           }
         },
@@ -17103,7 +17103,7 @@
         },
         "en-GB": {
           "stringUnit": {
-            "state": "new",
+            "state": "translated",
             "value": "Open on GitHub…"
           }
         },
@@ -17227,7 +17227,7 @@
         },
         "en-GB": {
           "stringUnit": {
-            "state": "new",
+            "state": "translated",
             "value": "Select another version…"
           }
         },
@@ -18104,7 +18104,7 @@
         },
         "en-GB": {
           "stringUnit": {
-            "state": "new",
+            "state": "translated",
             "value": "Try again"
           }
         },
@@ -19475,7 +19475,7 @@
         },
         "en-GB": {
           "stringUnit": {
-            "state": "new",
+            "state": "translated",
             "value": "Package %@ was likely installed"
           }
         },
@@ -19599,7 +19599,7 @@
         },
         "en-GB": {
           "stringUnit": {
-            "state": "new",
+            "state": "translated",
             "value": "Package %@ was likely installed"
           }
         },
@@ -21970,7 +21970,7 @@
         "en-GB": {
           "stringUnit": {
             "state": "translated",
-            "value": "Pick one of the casks to keep"
+            "value": "Pick one of the Casks to keep"
           }
         },
         "es-419": {
@@ -25325,7 +25325,7 @@
         "en-GB": {
           "stringUnit": {
             "state": "translated",
-            "value": "The Package you’re trying to install is made for a different Mac architecture."
+            "value": "The Package you are trying to install is made for a different Mac architecture."
           }
         },
         "es-419": {
@@ -25575,7 +25575,7 @@
         "en-GB": {
           "stringUnit": {
             "state": "translated",
-            "value": "Get in touch with the developer of the app that you’re trying to install to find out if they offer the app for you Mac’s architecture."
+            "value": "Get in touch with the developer of the app that you are trying to install to find out if they offer the app for you Mac’s architecture."
           }
         },
         "es-419": {
@@ -25823,7 +25823,7 @@
         },
         "en-GB": {
           "stringUnit": {
-            "state": "new",
+            "state": "translated",
             "value": "There were some unexpected Homebrew outputs, and some of them were errors.\nCheck below for more information, and decide if they seem important."
           }
         },
@@ -25947,7 +25947,7 @@
         },
         "en-GB": {
           "stringUnit": {
-            "state": "new",
+            "state": "translated",
             "value": "There were some unexpected Homebrew outputs.\nCheck below for more information, and decide if they seem important."
           }
         },
@@ -29951,8 +29951,8 @@
         },
         "en-GB": {
           "stringUnit": {
-            "state": "new",
-            "value": "Customise tap…"
+            "state": "translated",
+            "value": "Customise Tap…"
           }
         },
         "es-419": {
@@ -30696,7 +30696,7 @@
         "en-GB": {
           "stringUnit": {
             "state": "translated",
-            "value": "Tap address:"
+            "value": "Tap host"
           }
         },
         "es-419": {
@@ -31439,7 +31439,7 @@
         },
         "en-GB": {
           "stringUnit": {
-            "state": "new",
+            "state": "translated",
             "value": "Invalid Tap host"
           }
         },
@@ -31563,8 +31563,8 @@
         },
         "en-GB": {
           "stringUnit": {
-            "state": "new",
-            "value": "This Tap host doesn’t exist. Try a different one."
+            "state": "translated",
+            "value": "This Tap host does not exist. Try a different Tap."
           }
         },
         "es-419": {
@@ -31687,7 +31687,7 @@
         },
         "en-GB": {
           "stringUnit": {
-            "state": "new",
+            "state": "translated",
             "value": "Invalid Tap name"
           }
         },
@@ -32185,7 +32185,7 @@
         "en-GB": {
           "stringUnit": {
             "state": "translated",
-            "value": "Couldn’t create pattern for reading the Package’s description."
+            "value": "Could not create pattern for reading the Package’s description."
           }
         },
         "es-419": {
@@ -38649,7 +38649,7 @@
         "en-GB": {
           "stringUnit": {
             "state": "translated",
-            "value": "You still have packages installed from %@\nUninstall them and try again"
+            "value": "Packages %@ are still installed from this Tap.\nUninstall them and try again"
           }
         },
         "es-419": {
@@ -38818,13 +38818,13 @@
             "plural": {
               "one": {
                 "stringUnit": {
-                  "state": "new",
+                  "state": "translated",
                   "value": "You have %2$lld package installed from this tap that needs to be uninstalled before you can remove this tap:\n\n%1$@"
                 }
               },
               "other": {
                 "stringUnit": {
-                  "state": "new",
+                  "state": "translated",
                   "value": "You have %2$lld packages installed from this tap that need to be uninstalled before you can remove this tap:\n\n%1$@"
                 }
               }
@@ -39156,8 +39156,8 @@
         },
         "en-GB": {
           "stringUnit": {
-            "state": "new",
-            "value": "You still have some packages installed from this tap.\nOpen the tap detail to learn more."
+            "state": "translated",
+            "value": "You still have some packages installed from this Tap.\nOpen the Tap detail to learn more."
           }
         },
         "es-419": {
@@ -40273,8 +40273,8 @@
         },
         "en-GB": {
           "stringUnit": {
-            "state": "new",
-            "value": "Couldn’t remove quarantine"
+            "state": "translated",
+            "value": "Could not remove quarantine"
           }
         },
         "es-419": {
@@ -43504,7 +43504,7 @@
         },
         "en-GB": {
           "stringUnit": {
-            "state": "new",
+            "state": "translated",
             "value": "Cork is an independent product not affiliated with Homebrew."
           }
         },
@@ -43629,8 +43629,8 @@
         },
         "en-GB": {
           "stringUnit": {
-            "state": "new",
-            "value": "Couldn’t read information about the downloaded app: %@"
+            "state": "translated",
+            "value": "Could not read information about the downloaded app: %@"
           }
         },
         "es-419": {
@@ -43754,8 +43754,8 @@
         },
         "en-GB": {
           "stringUnit": {
-            "state": "new",
-            "value": "Couldn’t unzip the downloaded app archive: %@"
+            "state": "translated",
+            "value": "Could not unzip the downloaded app archive: %@"
           }
         },
         "es-419": {
@@ -43879,8 +43879,8 @@
         },
         "en-GB": {
           "stringUnit": {
-            "state": "new",
-            "value": "Couldn’t download the selected older version"
+            "state": "translated",
+            "value": "Could not download the selected older version"
           }
         },
         "es-419": {
@@ -44003,7 +44003,7 @@
         },
         "en-GB": {
           "stringUnit": {
-            "state": "new",
+            "state": "translated",
             "value": "Drag the app to your preferred location:"
           }
         },
@@ -44127,8 +44127,8 @@
         },
         "en-GB": {
           "stringUnit": {
-            "state": "new",
-            "value": "Couldn’t load available Cork versions"
+            "state": "translated",
+            "value": "Could not load available Cork versions"
           }
         },
         "es-419": {
@@ -44251,7 +44251,7 @@
         },
         "en-GB": {
           "stringUnit": {
-            "state": "new",
+            "state": "translated",
             "value": "Downgrade Cork…"
           }
         },
@@ -44375,7 +44375,7 @@
         },
         "en-GB": {
           "stringUnit": {
-            "state": "new",
+            "state": "translated",
             "value": "Available versions"
           }
         },
@@ -44499,7 +44499,7 @@
         },
         "en-GB": {
           "stringUnit": {
-            "state": "new",
+            "state": "translated",
             "value": "Older version was successfully downloaded"
           }
         },
@@ -45995,7 +45995,7 @@
         "en-GB": {
           "stringUnit": {
             "state": "translated",
-            "value": "Homebrew server returned the wrong response code: %lld"
+            "value": "Server returned the wrong response code: %lld"
           }
         },
         "es-419": {
@@ -46119,7 +46119,7 @@
         "en-GB": {
           "stringUnit": {
             "state": "translated",
-            "value": "Homebrew server returned the wrong response code, and the provided response code could not be properly read"
+            "value": "Server returned the wrong response code, and the provided response code could not be properly read"
           }
         },
         "es-419": {
@@ -46490,7 +46490,7 @@
         },
         "en-GB": {
           "stringUnit": {
-            "state": "new",
+            "state": "translated",
             "value": "Download timed out"
           }
         },
@@ -50839,7 +50839,7 @@
         },
         "en-GB": {
           "stringUnit": {
-            "state": "new",
+            "state": "translated",
             "value": "Package %@ got broken by a failed update process"
           }
         },
@@ -52826,7 +52826,7 @@
         "en-GB": {
           "stringUnit": {
             "state": "translated",
-            "value": "Homebrew didn’t return any JSON data"
+            "value": "Homebrew did not return any JSON data"
           }
         },
         "es-419": {
@@ -53073,8 +53073,8 @@
         },
         "en-GB": {
           "stringUnit": {
-            "state": "new",
-            "value": "Removal of tap %1$@ blocked by %2$@"
+            "state": "translated",
+            "value": "Removal of Tap %1$@ blocked by %2$@"
           }
         },
         "es-419": {
@@ -53197,8 +53197,8 @@
         },
         "en-GB": {
           "stringUnit": {
-            "state": "new",
-            "value": "Couldn’t remove %@ because unknown packages from it are still installed"
+            "state": "translated",
+            "value": "Could not remove %@ because unknown packages from it are still installed"
           }
         },
         "es-419": {
@@ -54065,7 +54065,7 @@
         },
         "en-GB": {
           "stringUnit": {
-            "state": "new",
+            "state": "translated",
             "value": "Some packages might have files that are not usually accessible.\nFor Cork to manage them properly, it needs your permission."
           }
         },
@@ -54190,8 +54190,8 @@
         },
         "en-GB": {
           "stringUnit": {
-            "state": "new",
-            "value": "Drag the icon below into „Full Disk Access“ pane of System Settings."
+            "state": "translated",
+            "value": "Drag the icon below into \"Full Disk Access“\"pane of System Settings."
           }
         },
         "es-419": {
@@ -54315,7 +54315,7 @@
         },
         "en-GB": {
           "stringUnit": {
-            "state": "new",
+            "state": "translated",
             "value": "Open System Settings"
           }
         },
@@ -54439,7 +54439,7 @@
         },
         "en-GB": {
           "stringUnit": {
-            "state": "new",
+            "state": "translated",
             "value": "Step 1"
           }
         },
@@ -54563,7 +54563,7 @@
         },
         "en-GB": {
           "stringUnit": {
-            "state": "new",
+            "state": "translated",
             "value": "Drag Cork into System Settings"
           }
         },
@@ -54687,7 +54687,7 @@
         },
         "en-GB": {
           "stringUnit": {
-            "state": "new",
+            "state": "translated",
             "value": "Step 2"
           }
         },
@@ -54811,7 +54811,7 @@
         },
         "en-GB": {
           "stringUnit": {
-            "state": "new",
+            "state": "translated",
             "value": "Cork needs additional permissions to manage your packages"
           }
         },
@@ -54935,7 +54935,7 @@
         },
         "en-GB": {
           "stringUnit": {
-            "state": "new",
+            "state": "translated",
             "value": "Fix Cork Permissions"
           }
         },
@@ -57664,7 +57664,7 @@
         },
         "en-GB": {
           "stringUnit": {
-            "state": "new",
+            "state": "translated",
             "value": "Warnings..."
           }
         },
@@ -57788,7 +57788,7 @@
         },
         "en-GB": {
           "stringUnit": {
-            "state": "new",
+            "state": "translated",
             "value": "These warnings tell you about something going wrong with Homebrew itself.\nDo not report what you see here to Cork, read the warnings to learn more about where to report them."
           }
         },
@@ -64178,7 +64178,7 @@
         "en-GB": {
           "stringUnit": {
             "state": "translated",
-            "value": "Start"
+            "value": "Start Maintenance…"
           }
         },
         "es-419": {
@@ -65570,7 +65570,7 @@
         "en-GB": {
           "stringUnit": {
             "state": "translated",
-            "value": "Some apps were successfully adopted by Homebrew, but some encountered errors."
+            "value": "Some apps were successfully added to Homebrew, but some encountered errors.\nSee below for more information."
           }
         },
         "es-419": {
@@ -74934,7 +74934,7 @@
         "en-GB": {
           "stringUnit": {
             "state": "translated",
-            "value": "Say hello to the world's apps"
+            "value": "Let’s get you set up."
           }
         },
         "es-419": {
@@ -75805,7 +75805,7 @@
         },
         "en-GB": {
           "stringUnit": {
-            "state": "new",
+            "state": "translated",
             "value": "The app linked to this Cask is quarantined"
           }
         },
@@ -75929,7 +75929,7 @@
         },
         "en-GB": {
           "stringUnit": {
-            "state": "new",
+            "state": "translated",
             "value": "Quarantine is a safety feature designed to protect you from viruses.\\nBy removing the app from quarantine, you take full responsibility for what the app might do to your Mac."
           }
         },
@@ -76053,7 +76053,7 @@
         },
         "en-GB": {
           "stringUnit": {
-            "state": "new",
+            "state": "translated",
             "value": "Are you sure you want to remove the linked app from quarantine?"
           }
         },
@@ -76177,7 +76177,7 @@
         },
         "en-GB": {
           "stringUnit": {
-            "state": "new",
+            "state": "translated",
             "value": "To resolve this warning, try opening the app. Then reopen the Cask detail.\nIf the warning does not disappear, try forcefully removing the app from system quarantine."
           }
         },
@@ -88326,7 +88326,7 @@
         },
         "en-GB": {
           "stringUnit": {
-            "state": "new",
+            "state": "translated",
             "value": "Homebrew environment variables"
           }
         },
@@ -88450,7 +88450,7 @@
         },
         "en-GB": {
           "stringUnit": {
-            "state": "new",
+            "state": "translated",
             "value": "Show variables inherited from the Cork process"
           }
         },
@@ -88574,7 +88574,7 @@
         },
         "en-GB": {
           "stringUnit": {
-            "state": "new",
+            "state": "translated",
             "value": "Show mandatory variables"
           }
         },
@@ -88698,7 +88698,7 @@
         },
         "en-GB": {
           "stringUnit": {
-            "state": "new",
+            "state": "translated",
             "value": "Show variables inherited from your user"
           }
         },
@@ -88823,7 +88823,7 @@
         },
         "en-GB": {
           "stringUnit": {
-            "state": "new",
+            "state": "translated",
             "value": "Key:"
           }
         },
@@ -88948,7 +88948,7 @@
         },
         "en-GB": {
           "stringUnit": {
-            "state": "new",
+            "state": "translated",
             "value": "HOMEBREW_HOME"
           }
         },
@@ -89073,7 +89073,7 @@
         },
         "en-GB": {
           "stringUnit": {
-            "state": "new",
+            "state": "translated",
             "value": "Value:"
           }
         },
@@ -89198,7 +89198,7 @@
         },
         "en-GB": {
           "stringUnit": {
-            "state": "new",
+            "state": "translated",
             "value": "Where\\ the\\ heart\\ is"
           }
         },
@@ -89323,7 +89323,7 @@
         },
         "en-GB": {
           "stringUnit": {
-            "state": "new",
+            "state": "translated",
             "value": "Custom Environment Variables"
           }
         },
@@ -89447,7 +89447,7 @@
         },
         "en-GB": {
           "stringUnit": {
-            "state": "new",
+            "state": "translated",
             "value": "Inherited variables"
           }
         },
@@ -89571,7 +89571,7 @@
         },
         "en-GB": {
           "stringUnit": {
-            "state": "new",
+            "state": "translated",
             "value": "Key"
           }
         },
@@ -89695,7 +89695,7 @@
         },
         "en-GB": {
           "stringUnit": {
-            "state": "new",
+            "state": "translated",
             "value": "Mandatory variables"
           }
         },
@@ -89819,7 +89819,7 @@
         },
         "en-GB": {
           "stringUnit": {
-            "state": "new",
+            "state": "translated",
             "value": "User-inherited variables"
           }
         },
@@ -89943,7 +89943,7 @@
         },
         "en-GB": {
           "stringUnit": {
-            "state": "new",
+            "state": "translated",
             "value": "Value"
           }
         },
@@ -90067,7 +90067,7 @@
         },
         "en-GB": {
           "stringUnit": {
-            "state": "new",
+            "state": "translated",
             "value": "Table"
           }
         },
@@ -90191,7 +90191,7 @@
         },
         "en-GB": {
           "stringUnit": {
-            "state": "new",
+            "state": "translated",
             "value": "Text"
           }
         },
@@ -90315,7 +90315,7 @@
         },
         "en-GB": {
           "stringUnit": {
-            "state": "new",
+            "state": "translated",
             "value": "Using %lld variables"
           }
         },
@@ -90439,7 +90439,7 @@
         },
         "en-GB": {
           "stringUnit": {
-            "state": "new",
+            "state": "translated",
             "value": "Environment Variables"
           }
         },
@@ -94044,7 +94044,7 @@
         },
         "en-GB": {
           "stringUnit": {
-            "state": "new",
+            "state": "translated",
             "value": "Appearance:"
           }
         },
@@ -94168,7 +94168,7 @@
         },
         "en-GB": {
           "stringUnit": {
-            "state": "new",
+            "state": "translated",
             "value": "Dark"
           }
         },
@@ -94292,7 +94292,7 @@
         },
         "en-GB": {
           "stringUnit": {
-            "state": "new",
+            "state": "translated",
             "value": "Light"
           }
         },
@@ -94416,7 +94416,7 @@
         },
         "en-GB": {
           "stringUnit": {
-            "state": "new",
+            "state": "translated",
             "value": "System"
           }
         },
@@ -99503,7 +99503,7 @@
         },
         "en-GB": {
           "stringUnit": {
-            "state": "new",
+            "state": "translated",
             "value": "Expand list of outdated packages by default"
           }
         },
@@ -106726,7 +106726,7 @@
         },
         "en-GB": {
           "stringUnit": {
-            "state": "new",
+            "state": "translated",
             "value": "Cork needs additional permissions to work"
           }
         },
@@ -109431,13 +109431,13 @@
             "plural": {
               "one": {
                 "stringUnit": {
-                  "state": "new",
+                  "state": "translated",
                   "value": "Homebrew reported %lld issue with itself"
                 }
               },
               "other": {
                 "stringUnit": {
-                  "state": "new",
+                  "state": "translated",
                   "value": "Homebrew reported %lld issues with itself"
                 }
               }
@@ -111172,7 +111172,7 @@
         },
         "en-GB": {
           "stringUnit": {
-            "state": "new",
+            "state": "translated",
             "value": "Issues with Homebrew"
           }
         },
@@ -111296,7 +111296,7 @@
         },
         "en-GB": {
           "stringUnit": {
-            "state": "new",
+            "state": "translated",
             "value": "Packages"
           }
         },
@@ -111420,7 +111420,7 @@
         },
         "en-GB": {
           "stringUnit": {
-            "state": "new",
+            "state": "translated",
             "value": "Recommendations"
           }
         },
@@ -117247,7 +117247,7 @@
         },
         "en-GB": {
           "stringUnit": {
-            "state": "new",
+            "state": "translated",
             "value": "%@ is managed by Speakeasy, a solution by Graham Hall designed to make Homebrew better. Speakeasy helps us load Taps and Packages much faster, load their descriptions more efficiently, and decouple our community from the worsening state of Homebrew.\nSee Acknowledged Contributors for more information on Graham."
           }
         },
@@ -118379,7 +118379,7 @@
         "en-GB": {
           "stringUnit": {
             "state": "translated",
-            "value": "Action is needed to finish updating"
+            "value": "Action needed to finish the whatever"
           }
         },
         "es-419": {
@@ -118756,7 +118756,7 @@
         "en-GB": {
           "stringUnit": {
             "state": "translated",
-            "value": "Some updates were not successful. Check below for more information on which packages couldn’t be updated, and why those updates failed."
+            "value": "Some updates were not successful.\nCheck below for more information on which packages could not be updated, and why those updates failed."
           }
         },
         "es-419": {
@@ -120500,7 +120500,7 @@
         "en-GB": {
           "stringUnit": {
             "state": "translated",
-            "value": "The updating process encountered some outputs it did not expect. This does not necessarily mean the update was not successful. See the unexpected outputs below and decide if they seem serious."
+            "value": "The updating process encountered some outputs it did not expect.\nThis does not necessarily mean the update was not successful. See the unexpected outputs below and decide if they seem serious."
           }
         },
         "es-419": {
@@ -121623,7 +121623,7 @@
         },
         "en-GB": {
           "stringUnit": {
-            "state": "new",
+            "state": "translated",
             "value": "Downgrade Cork"
           }
         },
