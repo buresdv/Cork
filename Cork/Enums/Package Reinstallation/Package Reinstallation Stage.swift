@@ -7,8 +7,12 @@
 
 import Foundation
 import CorkTerminalFunctions
+import ApplicationInspector
 
 enum PackageReinstallationStage
 {
-    case installing, finished, failed(outputs: [TerminalOutput])
+    case askingForRemnantRemovalPermission(remnant: Application)
+    case installing
+    case finished
+    case failed(outputs: [TerminalOutput])
 }

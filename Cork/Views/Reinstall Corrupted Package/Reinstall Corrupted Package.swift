@@ -59,8 +59,21 @@ struct ReinstallCorruptedPackageView: View
 
         enum CaskRemnantRemovalError: LocalizedError
         {
+            case couldNotReadFolder(URL, error: String)
             case moreThanOnePotentialRemnant(remnants: [URL])
             case couldNotRemoveRemnant(URL, error: String)
+            
+            var errorDescription: String?
+            {
+                switch self {
+                case .couldNotReadFolder(let url, let error):
+                    "Could not read folder at \(url): \(error)"
+                case .moreThanOnePotentialRemnant(let remnants):
+                    "More than one potential remnant in the Applications directory: \(remnants)"
+                case .couldNotRemoveRemnant(let url, let error):
+                    "Could not remove remnant at \(url): \(error)"
+                }
+            }
         }
 
         enum CaskExecutableDiscoveryError: LocalizedError
@@ -71,11 +84,30 @@ struct ReinstallCorruptedPackageView: View
             case tooManyVersionsInPackageFolder
             case tooManyFilesInVersionsFolder
             case expectedExecutableIsNotAnExecutable
+            
+            var errorDescription: String?
+            {
+                switch self
+                {
+                case .packageIsNotCask:
+                    "Package is not a Cask"
+                case .couldNotReadFolder(let url, let error):
+                    "Could not read folder at \(url): \(error)"
+                case .nothingInVersionsFolder:
+                    "Versions folder for this Cask is empty"
+                case .tooManyVersionsInPackageFolder:
+                    "There are too many versions in the package folder for this Cask"
+                case .tooManyFilesInVersionsFolder:
+                    "There are too many files in the Versions folder of this Cask"
+                case .expectedExecutableIsNotAnExecutable:
+                    "Expected to read an .app, but it's something else"
+                }
+            }
         }
 
         /// Search through the Cask folder to see if there are any unlinked executables
         private
-        func lookForUnlinkedCaskExecutablesInItsCaskDirectory(caskURL: URL) throws(CaskExecutableDiscoveryError) -> URL
+        func lookForUnlinkedCaskExecutablesInItsCaskDirectory(caskURL: URL) throws(CaskExecutableDiscoveryError) -> URL?
         {
             guard corruptedPackage.url.packageType == .cask
             else
@@ -92,7 +124,8 @@ struct ReinstallCorruptedPackageView: View
                 else
                 {
                     appConstants.logger.info("There is nothing in the package folder - skip")
-                    throw CaskExecutableDiscoveryError.nothingInVersionsFolder
+                    
+                    return nil
                 }
 
                 guard contentsOfPackageFolder.count == 1, let versionFolder: URL = contentsOfPackageFolder.first
@@ -149,7 +182,7 @@ struct ReinstallCorruptedPackageView: View
             {
                 let contentsOfApplicationsFolder: [URL] = try FileManager.default.contentsOfDirectory(at: .applicationDirectory, includingPropertiesForKeys: nil, options: [.skipsHiddenFiles])
 
-                let foundPotentialAppsInApplicationsFolder: [URL] = contentsOfApplicationsFolder.filter { $0.lastPathComponent == potentialExecutable.lastPathComponent }
+                let foundPotentialAppsInApplicationsFolder: [URL] = contentsOfApplicationsFolder.filter { $0.lastPathComponent == discoveredCaskExecutable.lastPathComponent }
 
                 if foundPotentialAppsInApplicationsFolder.count == 1, let foundAppInApplicationsFolder = foundPotentialAppsInApplicationsFolder.first
                 { /// Only one candidate available - proceed
@@ -195,7 +228,29 @@ struct ReinstallCorruptedPackageView: View
         @MainActor
         func reinstallPackage(packageToReinstall: CorruptedPackage) async
         {
-            try? removeBlockingRemnantFromApplicationsFolder()
+            do throws(CaskExecutableDiscoveryError)
+            {
+                let discoveredExecutable: URL? = try lookForUnlinkedCaskExecutablesInItsCaskDirectory(caskURL: packageToReinstall.url)
+                
+                if let discoveredExecutable
+                {
+                    do throws(CaskRemnantRemovalError) {
+                        try removeBlockingRemnantFromApplicationsFolder(discoveredCaskExecutable: discoveredExecutable)
+                    } catch let remnantRemovalError {
+                        appConstants.logger.error("Could not remove remnant for cask \(self.corruptedPackage.name) (executable discovered at \(discoveredExecutable)) from Applications directory: \(remnantRemovalError.localizedDescription)")
+                    }
+                }
+                
+            } catch let executableDiscoveryError {
+                if case .packageIsNotCask = executableDiscoveryError
+                {
+                    /// Less severe log, since this is not really an error
+                    appConstants.logger.info("Tried to discover executable for package that is not a Cask, ignoring")
+                }
+                else {
+                    appConstants.logger.error("Failed while trying to look for executable for cask \(packageToReinstall.name): \(executableDiscoveryError.localizedDescription)")
+                }
+            }
 
             let (stream, process): (AsyncStream<TerminalOutput>, Process) = await shell(AppConstants.shared.brewExecutablePath, ["reinstall", packageToReinstall.name])
 
@@ -249,6 +304,8 @@ struct ReinstallCorruptedPackageView: View
         {
             switch reinstallProgressTracker.corruptedPackageReinstallationStage
             {
+            case .askingForRemnantRemovalPermission(let remnant):
+                
             case .installing:
                 ProgressView
                 {
