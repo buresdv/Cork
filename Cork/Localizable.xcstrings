@@ -80463,6 +80463,109 @@
         }
       }
     },
+    "repair-package.looking-for-remnant-for-%@" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Looking for leftovers of package %@…"
+          }
+        }
+      }
+    },
+    "repair-package.remnant-removal-permission-sheet.title" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Package leftovers cleanup"
+          }
+        }
+      }
+    },
+    "repair-package.remnant-removal.found-broken-remnant.explanation" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Cork found some leftovers of this package that may cause the repair to fail."
+          }
+        }
+      }
+    },
+    "repair-package.remnant-removal.found-broken-remnant.selection.delete-remnant-and-reinstall" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Delete leftover and reinstall package"
+          }
+        }
+      }
+    },
+    "repair-package.remnant-removal.found-broken-remnant.selection.delete-remnant-and-relink-existing-executable" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Delete leftover and fix Cask"
+          }
+        }
+      }
+    },
+    "repair-package.remnant-removal.found-broken-remnant.selection.picker-title" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Leftover cleanup:"
+          }
+        }
+      }
+    },
+    "repair-package.remnant-removal.found-broken-remnant.selection.reinstall-without-remnant-removal" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Reinstall package without deleting leftovers"
+          }
+        }
+      }
+    },
+    "repair-package.remnant-removal.found-broken-remnant.selection.reinstall-without-remnant-removal.note" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Not removing leftovers may cause the repair to fail"
+          }
+        }
+      }
+    },
+    "repair-package.remnant-removal.found-working-application-where-remnant-was-expected.explanation" : {
+
+    },
+    "repair-package.remnant-removal.remnant-location.label" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Leftover was found at:"
+          }
+        }
+      }
+    },
+    "repair-package.remnant.reveal-in-finder" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Reveal leftover in Finder"
+          }
+        }
+      }
+    },
     "repair-package.repair-length.explanation" : {
       "localizations" : {
         "cs" : {

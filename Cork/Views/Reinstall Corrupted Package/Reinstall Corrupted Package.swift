@@ -33,7 +33,7 @@ struct ReinstallCorruptedPackageView: View
             self.outputs = .init()
             self.isStreamedOutputExpanded = false
             self.corruptedPackage = corruptedPackage
-            self.corruptedPackageReinstallationStage = .installing
+            self.corruptedPackageReinstallationStage = .lookingForPotentialRemnants
 
             super.init()
         }
@@ -57,11 +57,11 @@ struct ReinstallCorruptedPackageView: View
             case remnantRemoved
         }
 
-        enum CaskRemnantRemovalError: LocalizedError
+        enum CaskRemnantDiscoveryError: LocalizedError
         {
             case couldNotReadFolder(URL, error: String)
             case moreThanOnePotentialRemnant(remnants: [URL])
-            case couldNotRemoveRemnant(URL, error: String)
+            case remnantIsActuallyAWorkingApp(Application)
             
             var errorDescription: String?
             {
@@ -70,8 +70,8 @@ struct ReinstallCorruptedPackageView: View
                     "Could not read folder at \(url): \(error)"
                 case .moreThanOnePotentialRemnant(let remnants):
                     "More than one potential remnant in the Applications directory: \(remnants)"
-                case .couldNotRemoveRemnant(let url, let error):
-                    "Could not remove remnant at \(url): \(error)"
+                case .remnantIsActuallyAWorkingApp(let application):
+                    "Remnant at \(application.url) is actually a working app"
                 }
             }
         }
@@ -168,13 +168,13 @@ struct ReinstallCorruptedPackageView: View
 
         /// If applicable, try to remove any potentially blocking broken applications in the `Applications` folder
         private
-        func removeBlockingRemnantFromApplicationsFolder(discoveredCaskExecutable: URL) throws(CaskRemnantRemovalError)
+        func lookForBlockingRemnantInApplicationsDirectory(discoveredCaskExecutable: URL) throws(CaskRemnantDiscoveryError) -> URL?
         {
             guard corruptedPackage.url.packageType == .cask
             else
             {
                 appConstants.logger.info("Corrupted package \(self.corruptedPackage.name) is not a cask - will not try to look for any remnants")
-                return
+                return nil
             }
 
             /// Now let's see if it is in the Applications directory
@@ -188,70 +188,78 @@ struct ReinstallCorruptedPackageView: View
                 { /// Only one candidate available - proceed
                     print(foundAppInApplicationsFolder)
 
+                    /// This is counter-intuitive: if the parsing of the remnant suceeds, it means there is a functioning app there and not a broken one
+                    /// We should only tell the user about broken apps, and if it's actually a working app, it means we probably got the wrong app, therefore a successful parse is actually wrong
                     do
                     {
-                        try FileManager.default.removeItem(at: foundAppInApplicationsFolder)
-
-                        return
+                        let parsedApp: Application = try .init(from: foundAppInApplicationsFolder)
+                        
+                        appConstants.logger.info("Remnant at \(foundAppInApplicationsFolder) is actually a working app")
+                        
+                        throw CaskRemnantDiscoveryError.remnantIsActuallyAWorkingApp(parsedApp)
                     }
-                    catch let remnantRemovalError
+                    catch let remnantParsingError
                     {
-                        appConstants.logger.error("Could not remove remnant at \(foundAppInApplicationsFolder): \(remnantRemovalError.localizedDescription)")
+                        appConstants.logger.info("Parsing of remnant at \(foundAppInApplicationsFolder) failed as expected")
 
-                        throw CaskRemnantRemovalError.couldNotRemoveRemnant(foundAppInApplicationsFolder, error: remnantRemovalError.localizedDescription)
+                        return foundAppInApplicationsFolder
                     }
                 }
                 else if foundPotentialAppsInApplicationsFolder.isEmpty
                 {
                     appConstants.logger.info("There are no potential remnants in the Applications folder - will not clean anything up")
 
-                    return
+                    return nil
                 }
                 else
                 { /// Multiple candidates available - error out
                     appConstants.logger.error("Too many remnants: \(foundPotentialAppsInApplicationsFolder)")
 
-                    throw CaskRemnantRemovalError.moreThanOnePotentialRemnant(remnants: foundPotentialAppsInApplicationsFolder)
+                    throw CaskRemnantDiscoveryError.moreThanOnePotentialRemnant(remnants: foundPotentialAppsInApplicationsFolder)
                 }
             }
             catch let applicationsDirectoryReadingError
             {
-                throw CaskRemnantRemovalError.couldNotReadFolder(.applicationDirectory, error: applicationsDirectoryReadingError.localizedDescription)
+                throw CaskRemnantDiscoveryError.couldNotReadFolder(.applicationDirectory, error: applicationsDirectoryReadingError.localizedDescription)
             }
         }
 
-        private func relinkExistingDownloadedExecutable() throws
+        func checkIfRemnantRemovalConfirmationIsNeededAndReturnPotentialRemnantIfFound() -> PackageReinstallationStage.RemnantDiscoveryResult?
         {
-            
+            if let executableLocationForCask: URL = try? lookForUnlinkedCaskExecutablesInItsCaskDirectory(caskURL: self.corruptedPackage.url)
+            {
+                do
+                {
+                    let remnantDiscoveryResult: URL? = try self.lookForBlockingRemnantInApplicationsDirectory(discoveredCaskExecutable: executableLocationForCask)
+                    
+                    if let remnantDiscoveryResult
+                    {
+                        return .remnantIsActuallyBrokenAsExpected(url: remnantDiscoveryResult)
+                    }
+                    else
+                    {
+                        return nil
+                    }
+                } catch let remnantDiscoveryError {
+                    if case .remnantIsActuallyAWorkingApp(let application) = remnantDiscoveryError
+                    {
+                        return .remnantIsAWorkingAppSoWeProbablyGotTheWrongExecutable(app: application)
+                    }
+                    else
+                    {
+                        return nil
+                    }
+                }
+            }
+            else
+            {
+                return nil
+            }
         }
 
         @MainActor
         func reinstallPackage(packageToReinstall: CorruptedPackage) async
         {
-            do throws(CaskExecutableDiscoveryError)
-            {
-                let discoveredExecutable: URL? = try lookForUnlinkedCaskExecutablesInItsCaskDirectory(caskURL: packageToReinstall.url)
-                
-                if let discoveredExecutable
-                {
-                    do throws(CaskRemnantRemovalError) {
-                        try removeBlockingRemnantFromApplicationsFolder(discoveredCaskExecutable: discoveredExecutable)
-                    } catch let remnantRemovalError {
-                        appConstants.logger.error("Could not remove remnant for cask \(self.corruptedPackage.name) (executable discovered at \(discoveredExecutable)) from Applications directory: \(remnantRemovalError.localizedDescription)")
-                    }
-                }
-                
-            } catch let executableDiscoveryError {
-                if case .packageIsNotCask = executableDiscoveryError
-                {
-                    /// Less severe log, since this is not really an error
-                    appConstants.logger.info("Tried to discover executable for package that is not a Cask, ignoring")
-                }
-                else {
-                    appConstants.logger.error("Failed while trying to look for executable for cask \(packageToReinstall.name): \(executableDiscoveryError.localizedDescription)")
-                }
-            }
-
             let (stream, process): (AsyncStream<TerminalOutput>, Process) = await shell(AppConstants.shared.brewExecutablePath, ["reinstall", packageToReinstall.name])
 
             managedProcess = process
@@ -304,7 +312,64 @@ struct ReinstallCorruptedPackageView: View
         {
             switch reinstallProgressTracker.corruptedPackageReinstallationStage
             {
-            case .askingForRemnantRemovalPermission(let remnant):
+            case .lookingForPotentialRemnants:
+                ProgressView("repair-package.looking-for-remnant-for-\(corruptedPackageToReinstall.name)")
+                    .task
+                    {
+                        /// Check if there are any remnants
+                        if let remnantDiscoveryResult: PackageReinstallationStage.RemnantDiscoveryResult = reinstallProgressTracker.checkIfRemnantRemovalConfirmationIsNeededAndReturnPotentialRemnantIfFound()
+                        {
+                            reinstallProgressTracker.corruptedPackageReinstallationStage = .askingForRemnantRemovalPermission(remnantDiscoveryResult: remnantDiscoveryResult)
+                        }
+                        else
+                        {
+                            reinstallProgressTracker.corruptedPackageReinstallationStage = .installing
+                        }
+                    }
+            case .askingForRemnantRemovalPermission(let remnantDiscoveryResult):
+                let remnantURL: URL = switch remnantDiscoveryResult
+                {
+                case .remnantIsActuallyBrokenAsExpected(let remnantURL):
+                    remnantURL
+                case .remnantIsAWorkingAppSoWeProbablyGotTheWrongExecutable(let workingApp):
+                    workingApp.url
+                }
+                
+                VStack(alignment: .leading, spacing: 7)
+                {
+                    switch remnantDiscoveryResult
+                    {
+                    case .remnantIsActuallyBrokenAsExpected(let remnantURL):
+                        RemnantRemovalPermissionsView_BrokenRemnantFound(brokenRemnantURL: remnantURL)
+                    case .remnantIsAWorkingAppSoWeProbablyGotTheWrongExecutable(let workingApp):
+                        RemnantRemovalPermissionsView_WorkingApplicationFound(workingApplication: workingApp)
+                    }
+                }
+                .toolbar
+                {
+                    ToolbarItem(placement: .automatic)
+                    {
+                        Button
+                        {
+                            remnantURL.revealInFinder(.openParentDirectoryAndHighlightTarget)
+                            
+                        } label: {
+                            Text("repair-package.remnant.reveal-in-finder")
+                        }
+                    }
+                    
+                    ToolbarItem(placement: .cancellationAction)
+                    {
+                        Button(role: .cancel)
+                        {
+                            dismiss()
+                        } label: {
+                            Text("action.cancel")
+                        }
+                    }
+                }
+                .padding()
+                .navigationTitle("repair-package.remnant-removal-permission-sheet.title")
                 
             case .installing:
                 ProgressView
@@ -359,5 +424,110 @@ struct ReinstallCorruptedPackageView: View
                 errorOutputs.outputView
             }
         }
+    }
+}
+
+private struct RemnantRemovalPermissionsView_BrokenRemnantFound: View
+{
+    enum RemnantResolution: Identifiable, Hashable, CaseIterable
+    {
+        var id: Self
+        {
+            return self
+        }
+        
+        case deleteRemnantAndReinstall
+        case reinstallWithoutRemnantRemoval
+        case deleteRemnantAndRelinkExistingExecutable
+        
+        var label: LocalizedStringKey
+        {
+            switch self
+            {
+            case .deleteRemnantAndReinstall:
+                return "repair-package.remnant-removal.found-broken-remnant.selection.delete-remnant-and-reinstall"
+            case .reinstallWithoutRemnantRemoval:
+                return "repair-package.remnant-removal.found-broken-remnant.selection.reinstall-without-remnant-removal"
+            case .deleteRemnantAndRelinkExistingExecutable:
+                return "repair-package.remnant-removal.found-broken-remnant.selection.delete-remnant-and-relink-existing-executable"
+            }
+        }
+        
+        var additionalExplanation: LocalizedStringKey?
+        {
+            switch self {
+            case .deleteRemnantAndReinstall:
+                return nil
+            case .reinstallWithoutRemnantRemoval:
+                return "repair-package.remnant-removal.found-broken-remnant.selection.reinstall-without-remnant-removal.note"
+            case .deleteRemnantAndRelinkExistingExecutable:
+                return nil
+            }
+        }
+    }
+    
+    @State private var selectedResolution: RemnantResolution = .deleteRemnantAndReinstall
+    
+    let brokenRemnantURL: URL
+    
+    var body: some View
+    {
+        Text("repair-package.remnant-removal.found-broken-remnant.explanation")
+        
+        VStack(alignment: .leading, spacing: 3)
+        {
+            Text("repair-package.remnant-removal.remnant-location.label")
+            
+            PathControl(urlToShow: brokenRemnantURL, style: .standard, width: 200)
+        }
+        
+        Form
+        {
+            Picker(selection: $selectedResolution)
+            {
+                ForEach(RemnantResolution.allCases)
+                { resolutionOption in
+                    VStack(alignment: .leading)
+                    {
+                        Text(resolutionOption.label)
+                        
+                        if let additionalExplanation = resolutionOption.additionalExplanation
+                        {
+                            Text(additionalExplanation)
+                                .font(.caption)
+                                .foregroundColor(Color(nsColor: NSColor.systemGray))
+                        }
+                    }
+                }
+            } label: {
+                Text("repair-package.remnant-removal.found-broken-remnant.selection.picker-title")
+            }
+            .pickerStyle(.radioGroup)
+        }
+        .toolbar
+        {
+            ToolbarItem(placement: .primaryAction)
+            {
+                Button
+                {
+                    
+                } label: {
+                    Text("action.continue")
+                }
+                .keyboardShortcut(.defaultAction)
+            }
+        }
+    }
+}
+
+private struct RemnantRemovalPermissionsView_WorkingApplicationFound: View
+{
+    let workingApplication: Application
+    
+    var body: some View
+    {
+        Text("repair-package.remnant-removal.found-working-application-where-remnant-was-expected.explanation")
+        
+        PathControl(urlToShow: workingApplication.url, style: .standard, width: 200)
     }
 }

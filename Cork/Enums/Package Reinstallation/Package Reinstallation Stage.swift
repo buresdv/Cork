@@ -11,7 +11,14 @@ import ApplicationInspector
 
 enum PackageReinstallationStage
 {
-    case askingForRemnantRemovalPermission(remnant: Application)
+    enum RemnantDiscoveryResult
+    {
+        case remnantIsActuallyBrokenAsExpected(url: URL)
+        case remnantIsAWorkingAppSoWeProbablyGotTheWrongExecutable(app: Application)
+    }
+    
+    case lookingForPotentialRemnants
+    case askingForRemnantRemovalPermission(remnantDiscoveryResult: RemnantDiscoveryResult)
     case installing
     case finished
     case failed(outputs: [TerminalOutput])
