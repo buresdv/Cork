@@ -40,8 +40,6 @@ struct InstallationAndUninstallationPane: View
         {
             Form
             {
-                // TODO: Implement this
-                /*
                 LabeledContent
                 {
                     VStack(alignment: .leading)
@@ -53,9 +51,8 @@ struct InstallationAndUninstallationPane: View
                             .disabled(!showInteractiveCapsule)
                     }
                 } label: {
-                    Text("settings.packages-design.label")
+                    Text("settings.packages.highlight-interactive-elements.label")
                 }
-                */
                 
                 LabeledContent
                 {

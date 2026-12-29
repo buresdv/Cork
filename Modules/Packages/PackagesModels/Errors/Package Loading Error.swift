@@ -6,6 +6,8 @@
 //
 
 import Foundation
+import SwiftUI
+import CorkShared
 
 public extension BrewPackage
 {
@@ -71,6 +73,38 @@ public extension BrewPackage
 
             case .numberOLoadedPackagesDosNotMatchNumberOfPackageFolders:
                 return String(localized: "error.package-loading.number-of-loaded-poackages-does-not-match-number-of-package-folders", comment: "This error occurs when there's a mismatch between the number of loaded packages, and the number of package folders in the package folders")
+            }
+        }
+        
+        @MainActor @ViewBuilder
+        public func view() -> some View
+        {
+            switch self
+            {
+            case .triedToThreatFolderContainingPackagesAsPackage(_):
+                Text(self.localizedDescription)
+            case .couldNotReadContentsOfParentFolder(let failureReason, let folderURL):
+                Text(self.localizedDescription)
+            case .failedWhileReadingContentsOfPackageFolder(let folderURL, let reportedError):
+                Text(self.localizedDescription)
+            case .failedWhileTryingToDetermineIntentionalInstallation(let folderURL, let associatedIntentionalDiscoveryError):
+                Text(self.localizedDescription)
+            case .packageDoesNotHaveAnyVersionsInstalled(let packageURL):
+                let minimalPackage: MinimalHomebrewPackage = .init(fromPackageURL: packageURL)
+                
+                LocalizedTextWithInterpolatedView(localizationKey: "error.package-loading.%@-does-not-have-any-versions-installed") {
+                    minimalPackage.nameView(withComponents: .boundVersion, isExemptFromHighlighting: false)
+                }
+            case .packageGotBrokenDuringUpdating(let packageURL):
+                let minimalPackage: MinimalHomebrewPackage = .init(fromPackageURL: packageURL)
+                
+                LocalizedTextWithInterpolatedView(localizationKey: "error.package-loading.package-%@-broke-during-updating") {
+                    minimalPackage.nameView(withComponents: .boundVersion, isExemptFromHighlighting: false)
+                }
+            case .packageIsNotAFolder(let string, let packageURL):
+                Text(self.localizedDescription)
+            case .numberOLoadedPackagesDosNotMatchNumberOfPackageFolders:
+                Text(self.localizedDescription)
             }
         }
         

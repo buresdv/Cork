@@ -38,19 +38,6 @@ struct ReinstallCorruptedPackageView: View
             super.init()
         }
 
-        private
-        func checkIfApplicationRemnantInApplicationsFolderWouldBlockRepair() -> Bool
-        {
-            if self.corruptedPackage.url.packageType == .cask
-            {
-                return false
-            }
-            else
-            {
-                return false
-            }
-        }
-
         enum CaskRemnantRemovalResult
         {
             case remnantRelinked
@@ -62,10 +49,11 @@ struct ReinstallCorruptedPackageView: View
             case couldNotReadFolder(URL, error: String)
             case moreThanOnePotentialRemnant(remnants: [URL])
             case remnantIsActuallyAWorkingApp(Application)
-            
+
             var errorDescription: String?
             {
-                switch self {
+                switch self
+                {
                 case .couldNotReadFolder(let url, let error):
                     "Could not read folder at \(url): \(error)"
                 case .moreThanOnePotentialRemnant(let remnants):
@@ -84,7 +72,7 @@ struct ReinstallCorruptedPackageView: View
             case tooManyVersionsInPackageFolder
             case tooManyFilesInVersionsFolder
             case expectedExecutableIsNotAnExecutable
-            
+
             var errorDescription: String?
             {
                 switch self
@@ -124,7 +112,7 @@ struct ReinstallCorruptedPackageView: View
                 else
                 {
                     appConstants.logger.info("There is nothing in the package folder - skip")
-                    
+
                     return nil
                 }
 
@@ -193,9 +181,9 @@ struct ReinstallCorruptedPackageView: View
                     do
                     {
                         let parsedApp: Application = try .init(from: foundAppInApplicationsFolder)
-                        
+
                         appConstants.logger.info("Remnant at \(foundAppInApplicationsFolder) is actually a working app")
-                        
+
                         throw CaskRemnantDiscoveryError.remnantIsActuallyAWorkingApp(parsedApp)
                     }
                     catch let remnantParsingError
@@ -231,16 +219,18 @@ struct ReinstallCorruptedPackageView: View
                 do
                 {
                     let remnantDiscoveryResult: URL? = try self.lookForBlockingRemnantInApplicationsDirectory(discoveredCaskExecutable: executableLocationForCask)
-                    
+
                     if let remnantDiscoveryResult
                     {
-                        return .remnantIsActuallyBrokenAsExpected(url: remnantDiscoveryResult)
+                        return .remnantIsActuallyBrokenAsExpected(url: remnantDiscoveryResult, unlinkedExecutableInVersionFolder: executableLocationForCask)
                     }
                     else
                     {
                         return nil
                     }
-                } catch let remnantDiscoveryError {
+                }
+                catch let remnantDiscoveryError
+                {
                     if case .remnantIsActuallyAWorkingApp(let application) = remnantDiscoveryError
                     {
                         return .remnantIsAWorkingAppSoWeProbablyGotTheWrongExecutable(app: application)
@@ -254,6 +244,132 @@ struct ReinstallCorruptedPackageView: View
             else
             {
                 return nil
+            }
+        }
+
+        @MainActor fileprivate func solveRemnant(
+            resolutionType: RemnantRemovalPermissionsView_BrokenRemnantFound.RemnantResolution,
+            unlinkedExecutableURL: URL,
+            brokenExecutableInApplicationFolderURL: URL
+        )
+        {
+            let appState: AppState = Container.shared.appState.resolve()
+
+            // TODO: Make this work better
+            /// /opt/homebrew/Caskroom/pangolin/0.11.0.upgrading/
+            let caskVersionURL: URL = unlinkedExecutableURL.deletingLastPathComponent()
+
+            /// Pangolin.app
+            let unlinkedExecutableName: String = unlinkedExecutableURL.lastPathComponent
+
+            /// 0.11.0.upgrading
+            let caskVersionName: String = caskVersionURL.lastPathComponent
+
+            /// pangolin
+            let caskName: String = unlinkedExecutableURL.deletingLastPathComponent().deletingLastPathComponent().lastPathComponent
+            
+            /// /Applications/Pangolin.app
+            let destinationForUnlinkedExecutableInApplicationsDirectory: URL = URL.applicationDirectory.appending(component: unlinkedExecutableName)
+            
+            /// The complete URL to the Cask version.
+            ///
+            /// Returns the fixed URL (`/opt/homebrew/Caskroom/pangolin/0.11.0.upgrading` -> `/opt/homebrew/Caskroom/pangolin/0.11.0`)
+            let caskVersionURLWithUpgradingSuffixRemoved: URL = {
+                var mutableCaskVersionURL = caskVersionURL
+
+                /// Remove the old version name component
+                mutableCaskVersionURL.deleteLastPathComponent()
+
+                /// Add the version component back, but without the ".upgrading" suffix
+                return mutableCaskVersionURL.appending(path: caskVersionName.dropLast(".upgrading".count))
+            }()
+
+            switch resolutionType
+            {
+            case .deleteRemnantAndReinstall:
+                appConstants.logger.info("Broken remnant path: \(brokenExecutableInApplicationFolderURL.path())")
+
+                do
+                {
+                    try FileManager.default.removeItem(at: brokenExecutableInApplicationFolderURL)
+                    
+                    self.corruptedPackageReinstallationStage = .installing
+                    
+                } catch let remnantRemovalError {
+                    appState.showAlert(errorToShow: .couldNotCompleteSpirytusPackageRepair(.couldNotDeleteBrokenExecutable(error: remnantRemovalError.localizedDescription)))
+                }
+                
+            case .reinstallWithoutRemnantRemoval:
+                self.corruptedPackageReinstallationStage = .installing
+
+            case .deleteRemnantAndRelinkExistingExecutable:
+                appConstants.logger.info("""
+                0. Delete \(brokenExecutableInApplicationFolderURL.path())
+                1. Move \(unlinkedExecutableURL.path()) to \(URL.applicationDirectory.appending(component: unlinkedExecutableName))
+                2. Symlink \(URL.applicationDirectory.appendingPathComponent(unlinkedExecutableName, conformingTo: .application)) to \(unlinkedExecutableURL.deletingLastPathComponent())
+                3. Rename \(caskVersionURL) to \(caskVersionURLWithUpgradingSuffixRemoved) if needed
+                """)
+
+                do
+                {
+                    try FileManager.default.removeItem(at: brokenExecutableInApplicationFolderURL)
+
+                    appConstants.logger.info("[0] Successfully deleted broken executable at \(brokenExecutableInApplicationFolderURL.path(), privacy: .public)")
+
+                    do
+                    {
+                        try FileManager.default.moveItem(at: unlinkedExecutableURL, to: destinationForUnlinkedExecutableInApplicationsDirectory)
+                        
+                        appConstants.logger.info("[1] Successfully moved working executable to \(destinationForUnlinkedExecutableInApplicationsDirectory.path(), privacy: .public)")
+                        
+                        do
+                        {
+                            try FileManager.default.createSymbolicLink(at: caskVersionURL.appending(component: unlinkedExecutableName), withDestinationURL: destinationForUnlinkedExecutableInApplicationsDirectory)
+                            
+                            appConstants.logger.info("[2] Successfully linked executable at \(destinationForUnlinkedExecutableInApplicationsDirectory) to its Cask version folder (\(caskVersionURL)")
+                            
+                            if caskVersionName.hasSuffix(".upgrading")
+                            {
+                                appConstants.logger.info("Will need to rename the folder to get it unstuck")
+                                
+                                do
+                                {
+                                    try FileManager.default.moveItem(at: caskVersionURL, to: caskVersionURLWithUpgradingSuffixRemoved)
+                                    
+                                    appConstants.logger.info("[3] Successfully renamed the Cask version folder")
+                                    
+                                    self.corruptedPackageReinstallationStage = .finished
+                                    
+                                } catch let caskVersionRenamingError {
+                                    appConstants.logger.error("Couldn't fix the name of the Cask version from \(caskVersionURL) to \(caskVersionURLWithUpgradingSuffixRemoved): \(caskVersionRenamingError)")
+                                }
+                            }
+                            else
+                            {
+                                appConstants.logger.info("\(caskVersionName) has no .upgrading suffix, won't have to rename anything")
+                                
+                                self.corruptedPackageReinstallationStage = .finished
+                            }
+                            
+                        } catch let caskToExecutableSymlinkingError {
+                            appConstants.logger.error("Couldn't link the executable in the Applications directory (\(destinationForUnlinkedExecutableInApplicationsDirectory) to its Cask version folder (\(caskVersionURL): \(caskToExecutableSymlinkingError.localizedDescription)")
+                            
+                            appState.showAlert(errorToShow: .couldNotCompleteSpirytusPackageRepair(.couldNotLinkExecutableInTheApplicationsDirectoryToCaskVersionFolder(error: caskToExecutableSymlinkingError.localizedDescription)))
+                        }
+                    }
+                    catch let unlinkedExecutableMoveError
+                    {
+                        appConstants.logger.error("Couldn't copy the unlinked executable to the Applications directory (expected to end up at \(destinationForUnlinkedExecutableInApplicationsDirectory): \(unlinkedExecutableMoveError.localizedDescription)")
+                        
+                        appState.showAlert(errorToShow: .couldNotCompleteSpirytusPackageRepair(.couldNotMoveWorkingExecutableToApplicationsDirectory(error: unlinkedExecutableMoveError.localizedDescription)))
+                    }
+                }
+                catch let brokenExecutableDeletionError
+                {
+                    appConstants.logger.error("Couldn't delete broken executable at \(brokenExecutableInApplicationFolderURL.path(), privacy: .public): \(brokenExecutableDeletionError.localizedDescription)")
+
+                    appState.showAlert(errorToShow: .couldNotCompleteSpirytusPackageRepair(.couldNotDeleteBrokenExecutable(error: brokenExecutableDeletionError.localizedDescription)))
+                }
             }
         }
 
@@ -275,7 +391,15 @@ struct ReinstallCorruptedPackageView: View
                 case .standardOutput(let terminalOutputLine):
                     appConstants.logger.info("Reinstall process output: \(terminalOutputLine)")
                 case .standardError(let terminalOutputLine):
-                    consolidatedErrors.append(.standardError(terminalOutputLine))
+                    let ignoredOutputs: [String] = [
+                        "Fetching downloads",
+                        "Installing"
+                    ]
+                    
+                    if !terminalOutputLine.containsElementFromArray(ignoredOutputs)
+                    {
+                        consolidatedErrors.append(.standardError(terminalOutputLine))
+                    }
                 }
             }
 
@@ -327,22 +451,24 @@ struct ReinstallCorruptedPackageView: View
                         }
                     }
             case .askingForRemnantRemovalPermission(let remnantDiscoveryResult):
+
+                /// Where the remnant is located in the Applications folder
                 let remnantURL: URL = switch remnantDiscoveryResult
                 {
-                case .remnantIsActuallyBrokenAsExpected(let remnantURL):
+                case .remnantIsActuallyBrokenAsExpected(let remnantURL, _):
                     remnantURL
                 case .remnantIsAWorkingAppSoWeProbablyGotTheWrongExecutable(let workingApp):
                     workingApp.url
                 }
-                
+
                 VStack(alignment: .leading, spacing: 7)
                 {
                     switch remnantDiscoveryResult
                     {
-                    case .remnantIsActuallyBrokenAsExpected(let remnantURL):
-                        RemnantRemovalPermissionsView_BrokenRemnantFound(brokenRemnantURL: remnantURL)
+                    case .remnantIsActuallyBrokenAsExpected(let remnantURL, let unlinkedCaskExecutableURL):
+                        RemnantRemovalPermissionsView_BrokenRemnantFound(brokenRemnantURL: remnantURL, unlinkedCaskExecutableURL: unlinkedCaskExecutableURL)
                     case .remnantIsAWorkingAppSoWeProbablyGotTheWrongExecutable(let workingApp):
-                        RemnantRemovalPermissionsView_WorkingApplicationFound(workingApplication: workingApp)
+                        RemnantRemovalPermissionsView_WorkingApplicationFound(workingApplication: workingApp, parentDismiss: dismiss)
                     }
                 }
                 .toolbar
@@ -352,12 +478,12 @@ struct ReinstallCorruptedPackageView: View
                         Button
                         {
                             remnantURL.revealInFinder(.openParentDirectoryAndHighlightTarget)
-                            
+
                         } label: {
                             Text("repair-package.remnant.reveal-in-finder")
                         }
                     }
-                    
+
                     ToolbarItem(placement: .cancellationAction)
                     {
                         Button(role: .cancel)
@@ -370,7 +496,8 @@ struct ReinstallCorruptedPackageView: View
                 }
                 .padding()
                 .navigationTitle("repair-package.remnant-removal-permission-sheet.title")
-                
+                .environment(reinstallProgressTracker)
+
             case .installing:
                 ProgressView
                 {
@@ -420,8 +547,46 @@ struct ReinstallCorruptedPackageView: View
                 }
                 .padding()
                 .fixedSize()
+                .onDisappear
+                {
+                    Task
+                    {
+                        await brewPackagesTracker.synchronizeInstalledPackages()
+                    }
+                }
             case .failed(let errorOutputs):
-                errorOutputs.outputView
+                ComplexWithImage(image: .init(systemName: "info.circle.text.page"))
+                {
+                    HeadlineWithArbitraryContent(headline: "repair-package.repairing-finished-with-errors.headline-\(corruptedPackageToReinstall.name)")
+                    {
+                        Text("repair-package.repairing-finished-with-errors.body")
+                        
+                        errorOutputs.outputView
+                    }
+                    .toolbar {
+                        ToolbarItem(placement: .cancellationAction) {
+                            Button
+                            {
+                                dismiss()
+                            } label: {
+                                Text("action.close")
+                            }
+
+                        }
+                        
+                        ToolbarItem(placement: .automatic)
+                        {
+                            Button
+                            {
+                                reinstallProgressTracker.corruptedPackageReinstallationStage = .lookingForPotentialRemnants
+                            } label: {
+                                Text("action.try-again")
+                            }
+
+                        }
+                    }
+                }
+                .padding()
             }
         }
     }
@@ -435,67 +600,78 @@ private struct RemnantRemovalPermissionsView_BrokenRemnantFound: View
         {
             return self
         }
-        
+
+        case deleteRemnantAndRelinkExistingExecutable
         case deleteRemnantAndReinstall
         case reinstallWithoutRemnantRemoval
-        case deleteRemnantAndRelinkExistingExecutable
-        
+
         var label: LocalizedStringKey
         {
             switch self
             {
+            case .deleteRemnantAndRelinkExistingExecutable:
+                return "repair-package.remnant-removal.found-broken-remnant.selection.delete-remnant-and-relink-existing-executable"
             case .deleteRemnantAndReinstall:
                 return "repair-package.remnant-removal.found-broken-remnant.selection.delete-remnant-and-reinstall"
             case .reinstallWithoutRemnantRemoval:
                 return "repair-package.remnant-removal.found-broken-remnant.selection.reinstall-without-remnant-removal"
-            case .deleteRemnantAndRelinkExistingExecutable:
-                return "repair-package.remnant-removal.found-broken-remnant.selection.delete-remnant-and-relink-existing-executable"
             }
         }
-        
+
         var additionalExplanation: LocalizedStringKey?
         {
-            switch self {
+            switch self
+            {
+            case .deleteRemnantAndRelinkExistingExecutable:
+                return "repair-package.remnant-removal.found-broken-remnant.selection.delete-remnant-and-relink-existing-executable.note"
+                
             case .deleteRemnantAndReinstall:
                 return nil
             case .reinstallWithoutRemnantRemoval:
                 return "repair-package.remnant-removal.found-broken-remnant.selection.reinstall-without-remnant-removal.note"
-            case .deleteRemnantAndRelinkExistingExecutable:
-                return nil
             }
         }
     }
-    
+
+    @Environment(ReinstallCorruptedPackageView.ReinstallProgressTracker.self) var reinstallProgressTracker
+
     @State private var selectedResolution: RemnantResolution = .deleteRemnantAndReinstall
-    
+
     let brokenRemnantURL: URL
-    
+    let unlinkedCaskExecutableURL: URL
+
     var body: some View
     {
         Text("repair-package.remnant-removal.found-broken-remnant.explanation")
-        
+
         VStack(alignment: .leading, spacing: 3)
         {
             Text("repair-package.remnant-removal.remnant-location.label")
-            
-            PathControl(urlToShow: brokenRemnantURL, style: .standard, width: 200)
+
+            PathControl(urlToShow: brokenRemnantURL, style: .standard, width: 300)
         }
-        
+
         Form
         {
             Picker(selection: $selectedResolution)
             {
                 ForEach(RemnantResolution.allCases)
                 { resolutionOption in
-                    VStack(alignment: .leading)
+                    if case .deleteRemnantAndRelinkExistingExecutable = resolutionOption {
+                        EmptyView()
+                    }
+                    else
                     {
-                        Text(resolutionOption.label)
-                        
-                        if let additionalExplanation = resolutionOption.additionalExplanation
+                        VStack(alignment: .leading)
                         {
-                            Text(additionalExplanation)
-                                .font(.caption)
-                                .foregroundColor(Color(nsColor: NSColor.systemGray))
+                            Text(resolutionOption.label)
+
+                            if let additionalExplanation = resolutionOption.additionalExplanation
+                            {
+                                Text(additionalExplanation)
+                                    .font(.caption)
+                                    .foregroundColor(Color(nsColor: NSColor.systemGray))
+                            }
                         }
                     }
                 }
@@ -510,7 +686,11 @@ private struct RemnantRemovalPermissionsView_BrokenRemnantFound: View
             {
                 Button
                 {
-                    
+                    reinstallProgressTracker.solveRemnant(
+                        resolutionType: selectedResolution,
+                        unlinkedExecutableURL: unlinkedCaskExecutableURL,
+                        brokenExecutableInApplicationFolderURL: brokenRemnantURL
+                    )
                 } label: {
                     Text("action.continue")
                 }
@@ -522,12 +702,116 @@ private struct RemnantRemovalPermissionsView_BrokenRemnantFound: View
 
 private struct RemnantRemovalPermissionsView_WorkingApplicationFound: View
 {
+    @Injected(\.appConstants) var appConstants: AppConstants
+    @Injected(\.appState) var appState: AppState
+    
+    @Environment(ReinstallCorruptedPackageView.ReinstallProgressTracker.self) var reinstallProgressTracker
+    
     let workingApplication: Application
+    let parentDismiss: DismissAction
+
+    public enum RemnantResolution: Identifiable, Hashable, CaseIterable
+    {
+        var id: Self { self }
+        
+        case intentionallyLeftEmptyToForceTheUserToChoose
+        
+        case continueRepair
+        case deleteWorkingRemnantAndContinue
+        
+        var label: LocalizedStringKey
+        {
+            switch self {
+            case .intentionallyLeftEmptyToForceTheUserToChoose:
+                return ""
+            case .continueRepair:
+                return "repair-package.remnant-removal.found-working-app.selection.continue-repair"
+            case .deleteWorkingRemnantAndContinue:
+                return "repair-package.remnant-removal.found-working-app.selection.delete-working-remnant"
+            }
+        }
+        
+        var additionalExplanation: LocalizedStringKey?
+        {
+            switch self {
+            case .intentionallyLeftEmptyToForceTheUserToChoose:
+                return nil
+            case .continueRepair:
+                return "repair-package.remnant-removal.found-working-app.selection.continue-repair.note"
+            case .deleteWorkingRemnantAndContinue:
+                return "repair-package.remnant-removal.found-working-app.selection.delete-working-remant.note"
+            }
+        }
+    }
+    
+    @State private var selectedResolution: RemnantResolution = .intentionallyLeftEmptyToForceTheUserToChoose
     
     var body: some View
     {
         Text("repair-package.remnant-removal.found-working-application-where-remnant-was-expected.explanation")
+
+        PathControl(urlToShow: workingApplication.url, style: .standard, width: 300)
         
-        PathControl(urlToShow: workingApplication.url, style: .standard, width: 200)
+        Picker(selection: $selectedResolution)
+        {
+            ForEach(RemnantResolution.allCases)
+            { resolutionOption in
+                if case .intentionallyLeftEmptyToForceTheUserToChoose = resolutionOption {
+                    EmptyView()
+                }
+                else
+                {
+                    VStack(alignment: .leading)
+                    {
+                        Text(resolutionOption.label)
+
+                        if let additionalExplanation = resolutionOption.additionalExplanation
+                        {
+                            Text(additionalExplanation)
+                                .font(.caption)
+                                .foregroundColor(Color(nsColor: NSColor.systemGray))
+                        }
+                    }
+                }
+            }
+            
+        } label: {
+            Text("repair-package.remnant-removal.found-working-application-where-remnant-was-expected.suggestion")
+        }
+        .pickerStyle(.radioGroup)
+        .toolbar
+        {
+            ToolbarItem(placement: .primaryAction)
+            {
+                Button
+                {
+                    switch selectedResolution
+                    {
+                    case .intentionallyLeftEmptyToForceTheUserToChoose:
+                        break
+                        
+                    case .continueRepair:
+                        reinstallProgressTracker.corruptedPackageReinstallationStage = .installing
+                    case .deleteWorkingRemnantAndContinue:
+                        do
+                        {
+                            try FileManager.default.removeItem(at: workingApplication.url)
+                            
+                            reinstallProgressTracker.corruptedPackageReinstallationStage = .installing
+                            
+                        } catch let workingappRemovalError {
+                            appConstants.logger.error("Couldn't remove working remnant at \(workingApplication.url, privacy: .public): \(workingappRemovalError.localizedDescription, privacy: .public)")
+                            
+                            parentDismiss()
+                            
+                            appState.showAlert(errorToShow: .couldNotCompleteSpirytusPackageRepair(.couldNotDeleteBrokenExecutable(error: workingappRemovalError.localizedDescription)))
+                        }
+                    }
+                } label: {
+                    Text("action.continue")
+                }
+                .disabled(selectedResolution == .intentionallyLeftEmptyToForceTheUserToChoose)
+            }
+        }
     }
 }

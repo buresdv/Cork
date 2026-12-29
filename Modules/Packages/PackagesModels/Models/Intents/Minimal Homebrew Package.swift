@@ -11,6 +11,14 @@ import SwiftUI
 
 public struct MinimalHomebrewPackage: Identifiable, Hashable, AppEntity, Codable, Package, DescriptionLoadable
 {
+    /// Initialize from a package URL
+    public init(fromPackageURL packageURL: URL) {
+        self.id = .init()
+        self.internalName = .init(from: packageURL.packageNameFromURL())
+        self.type = packageURL.packageType
+        self.installedIntentionally = nil
+        self.url = packageURL
+    }
     /// Initialize from an unparsed name
     public init(name: String, type: BrewPackage.PackageType, installDate: Date? = nil, installedIntentionally: Bool)
     {
@@ -42,6 +50,8 @@ public struct MinimalHomebrewPackage: Identifiable, Hashable, AppEntity, Codable
     public var installedOn: Date?
 
     public var installedIntentionally: Bool?
+    
+    public var url: URL?
 
     @ViewBuilder
     public var previewSelfButton: some View
@@ -64,9 +74,15 @@ public struct MinimalHomebrewPackage: Identifiable, Hashable, AppEntity, Codable
     @ViewBuilder
     public var revealSelfInFinderButton: some View
     {
-        #if DEBUG
-            Text(String("DEBUG: Reveal in finder button not available for minimal packages"))
-        #endif
+        if let url
+        {
+            Button {
+                url.revealInFinder(.openParentDirectoryAndHighlightTarget)
+            } label: {
+                Text("action.reveal-\(self.name(withPrecision: .inlineFormatted))-in-finder")
+            }
+
+        }
     }
 
     public static let typeDisplayRepresentation: TypeDisplayRepresentation = .init(name: "intents.type.minimal-homebrew-package")

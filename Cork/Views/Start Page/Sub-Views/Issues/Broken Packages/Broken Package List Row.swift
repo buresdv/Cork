@@ -25,7 +25,7 @@ struct BrokenPackageListRow: View
     var body: some View
     {
         HStack(alignment: .center) {
-            Text(error.localizedDescription)
+            error.view()
             
             Spacer()
             
@@ -56,7 +56,7 @@ struct BrokenPackageListRow: View
                     appState.showAlert(errorToShow: .fatalPackageUninstallationError(packageName: remnantURL.packageNameFromURL(), errorDetails: remnantRemovalError.localizedDescription))
                 }
             } label: {
-                Text("action.package-remnants.remove-remnant")
+                Text("action.package-remnants.remove-cask")
             }
             .keyboardShortcut(.defaultAction)
 
@@ -145,7 +145,7 @@ struct BrokenPackageListRow: View
     @ViewBuilder
     func reinstallPackageOrRemoveRemnant(packageURL: URL) -> some View
     {
-        Menu("action.reinstall-package") {
+        Menu("action.repair") {
             
             removePackageRemnantButton(packageURL: packageURL)
 

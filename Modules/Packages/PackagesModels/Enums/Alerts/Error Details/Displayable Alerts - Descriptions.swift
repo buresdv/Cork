@@ -94,6 +94,8 @@ public extension DisplayableAlert
             return String(localized: "alert.quarantine-removal-failed.title")
         case .couldNotConstructConsolidatedEnvironmentVariables:
             return String(localized: "alert.could-not-consolidate-environment.title")
+        case .couldNotCompleteSpirytusPackageRepair(_):
+            return String(localized: "alert.could-not-complete-spirytus-package-repair.could-not-delete-executable.title")
         }
     }
 }

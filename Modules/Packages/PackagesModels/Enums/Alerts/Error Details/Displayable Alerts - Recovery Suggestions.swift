@@ -100,6 +100,19 @@ public extension DisplayableAlert
             return error
         case .couldNotConstructConsolidatedEnvironmentVariables(let error):
             return error
+            
+        case .couldNotCompleteSpirytusPackageRepair(let failedStep):
+            
+                switch failedStep
+                {
+                case .couldNotDeleteBrokenExecutable(let error):
+                    return String(localized: "alert.could-not-complete-spirytus-package-repair.could-not-delete-executable.with-error-\(error).message")
+                case .couldNotMoveWorkingExecutableToApplicationsDirectory(let error):
+                    return String(localized: "alert.could-not-complete-spirytus-package-repair.could-not-move-working-executable-to-applications-directory.with-error-\(error).message")
+                case .couldNotLinkExecutableInTheApplicationsDirectoryToCaskVersionFolder(let error):
+                    return String(localized: "alert.could-not-complete-spirytus-package-repair.could-not-link.executable-in-apps-to-cask.with-error-\(error).message")
+                }
+            
         }
     }
 }

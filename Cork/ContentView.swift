@@ -630,6 +630,10 @@ private extension View
                     EmptyView()
                 case .couldNotConstructConsolidatedEnvironmentVariables:
                     EmptyView()
+                    
+                case .couldNotCompleteSpirytusPackageRepair(let failedStep):
+                    // TODO: Implement all the error states
+                    EmptyView()
                 }
             } message: { error in
                 if let recoverySuggestion = error.recoverySuggestion

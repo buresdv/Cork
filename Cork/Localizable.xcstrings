@@ -13371,12 +13371,22 @@
         }
       }
     },
+    "action.package-remnants.remove-cask" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Remove package"
+          }
+        }
+      }
+    },
     "action.package-remnants.remove-remnant" : {
       "localizations" : {
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Remove leftover files"
+            "value" : "Remove package"
           }
         }
       }
@@ -13386,7 +13396,7 @@
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "This action will uninstall the package, then remove all leftover files.\nYou can install the package again later.\nThis action cannot be undone."
+            "value" : "This action will remove the package.\nYou can install the package again later.\nThis action cannot be undone."
           }
         }
       }
@@ -14774,6 +14784,16 @@
           "stringUnit" : {
             "state" : "new",
             "value" : "Remove %@ from quarantine"
+          }
+        }
+      }
+    },
+    "action.repair" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Repair"
           }
         }
       }
@@ -33223,8 +33243,55 @@
         }
       }
     },
+    "alert.could-not-complete-spirytus-package-repair.could-not-delete-executable.title" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Couldn’t delete the broken executable"
+          }
+        }
+      }
+    },
+    "alert.could-not-complete-spirytus-package-repair.could-not-delete-executable.with-error-%@.message" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@"
+          }
+        }
+      }
+    },
+    "alert.could-not-complete-spirytus-package-repair.could-not-link.executable-in-apps-to-cask.with-error-%@.message" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@"
+          }
+        }
+      }
+    },
+    "alert.could-not-complete-spirytus-package-repair.could-not-move-working-executable-to-applications-directory.with-error-%@.message" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@"
+          }
+        }
+      }
+    },
     "alert.could-not-consolidate-environment.title" : {
-
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Couldn’t combine user and app ENV"
+          }
+        }
+      }
     },
     "alert.could-not-create-metadata-directory-or-folder.message" : {
       "localizations" : {
@@ -57109,6 +57176,9 @@
         }
       }
     },
+    "INTERPOLATION FAILED: WRONG NUMBER OF COMPONENTS" : {
+
+    },
     "label.warnings" : {
       "localizations" : {
         "cs" : {
@@ -80508,7 +80578,17 @@
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Delete leftover and fix Cask"
+            "value" : "Delete leftover and repair Cask"
+          }
+        }
+      }
+    },
+    "repair-package.remnant-removal.found-broken-remnant.selection.delete-remnant-and-relink-existing-executable.note" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Cork will try to repair the Cask using existing files on disk"
           }
         }
       }
@@ -80543,8 +80623,65 @@
         }
       }
     },
+    "repair-package.remnant-removal.found-working-app.selection.continue-repair" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Continue repair"
+          }
+        }
+      }
+    },
+    "repair-package.remnant-removal.found-working-app.selection.continue-repair.note" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Not removing the application may cause the repair to fail."
+          }
+        }
+      }
+    },
+    "repair-package.remnant-removal.found-working-app.selection.delete-working-remant.note" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "This application may not be related to the broken Cask, and the repair may still fail.\nProceed at your own risk"
+          }
+        }
+      }
+    },
+    "repair-package.remnant-removal.found-working-app.selection.delete-working-remnant" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Delete the application"
+          }
+        }
+      }
+    },
     "repair-package.remnant-removal.found-working-application-where-remnant-was-expected.explanation" : {
-
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Cork discovered that the repair of this Cask may be blocked by this potentially unrelated app: "
+          }
+        }
+      }
+    },
+    "repair-package.remnant-removal.found-working-application-where-remnant-was-expected.suggestion" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Next step:"
+          }
+        }
+      }
     },
     "repair-package.remnant-removal.remnant-location.label" : {
       "localizations" : {
@@ -80812,6 +80949,26 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "正在修復 %@…"
+          }
+        }
+      }
+    },
+    "repair-package.repairing-finished-with-errors.body" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Inspect the errors below to decide if they are serious"
+          }
+        }
+      }
+    },
+    "repair-package.repairing-finished-with-errors.headline-%@" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "There were some errors while repairing %@"
           }
         }
       }
@@ -104013,6 +104170,16 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "通知"
+          }
+        }
+      }
+    },
+    "settings.packages.highlight-interactive-elements.label" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Interactive labels:"
           }
         }
       }

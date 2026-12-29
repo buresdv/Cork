@@ -39,4 +39,14 @@ public enum DisplayableAlert: LocalizedError
 
     case couldNotGetWorkingDirectory, couldNotDumpBrewfile(error: String), couldNotReadBrewfile(error: String)
     case couldNotGetBrewfileLocation, couldNotImportBrewfile, malformedBrewfile
+    
+    // MARK: - Package repair
+    public enum SpirytusPackageRepairStep: Sendable
+    {
+        case couldNotDeleteBrokenExecutable(error: String)
+        case couldNotMoveWorkingExecutableToApplicationsDirectory(error: String)
+        case couldNotLinkExecutableInTheApplicationsDirectoryToCaskVersionFolder(error: String)
+    }
+    
+    case couldNotCompleteSpirytusPackageRepair(SpirytusPackageRepairStep)
 }

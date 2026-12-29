@@ -13,7 +13,7 @@ enum PackageReinstallationStage
 {
     enum RemnantDiscoveryResult
     {
-        case remnantIsActuallyBrokenAsExpected(url: URL)
+        case remnantIsActuallyBrokenAsExpected(url: URL, unlinkedExecutableInVersionFolder: URL)
         case remnantIsAWorkingAppSoWeProbablyGotTheWrongExecutable(app: Application)
     }
     
