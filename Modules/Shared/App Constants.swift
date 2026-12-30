@@ -17,7 +17,7 @@ public struct AppConstants: Sendable
     init()
     {
         
-        let internalLogger: Logger = .init(subsystem: "com.davidbures.cork", category: "Cork")
+        let internalLogger: Logger = .init(subsystem: "eu.davidbures.cork", category: "Cork")
         
         // MARK: - Initialize proxy settings
         self.proxySettings = {

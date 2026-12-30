@@ -245,6 +245,10 @@ struct CorkApp: App
 
             Group
             {
+                CommandGroup(after: .systemServices) {
+                    logsMenuBarSection
+                }
+                
                 CommandGroup(before: .newItem)
                 {
                     backupAndRestoreMenuBarSection
@@ -269,7 +273,7 @@ struct CorkApp: App
                 {
                     maintenanceMenuBarSection
                 }
-
+                
                 #if DEBUG
                     CommandMenu("debug.navigation")
                     {
@@ -338,6 +342,11 @@ struct CorkApp: App
             }
         }
 
+        Window("window.logs", id: .logsWindowID)
+        {
+            LogsView()
+        }
+        
         Window("window.downgrade", id: .corkDowngradeWindowID)
         {
             DowngradeCorkView()
@@ -370,6 +379,17 @@ struct CorkApp: App
             openWindow(id: .aboutWindowID)
         } label: {
             Label("navigation.about", systemImage: "info.circle")
+        }
+    }
+    
+    @ViewBuilder
+    var logsMenuBarSection: some View
+    {
+        Button
+        {
+            openWindow(id: .logsWindowID)
+        } label: {
+            Label("navigation.logs", systemImage: "list.bullet.rectangle")
         }
     }
 

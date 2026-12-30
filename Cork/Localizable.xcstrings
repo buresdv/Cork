@@ -16416,6 +16416,9 @@
         }
       }
     },
+    "action.share-logs" : {
+
+    },
     "action.show" : {
       "localizations" : {
         "cs" : {
@@ -41866,6 +41869,9 @@
         }
       }
     },
+    "Cork Logs - %@.log" : {
+      "shouldTranslate" : false
+    },
     "DEBUG: Log packages to be adopted" : {
       "extractionState" : "stale",
       "localizations" : {
@@ -59288,6 +59294,16 @@
         }
       }
     },
+    "logs.drag-instructions" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Drag the logs below to your desired location:"
+          }
+        }
+      }
+    },
     "Main Window" : {
       "localizations" : {
         "cs" : {
@@ -67464,6 +67480,16 @@
                 }
               }
             }
+          }
+        }
+      }
+    },
+    "navigation.logs" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Cork logs..."
           }
         }
       }
@@ -121942,6 +121968,16 @@
           "stringUnit" : {
             "state" : "new",
             "value" : "Downgrade Cork"
+          }
+        }
+      }
+    },
+    "window.logs" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Cork logs"
           }
         }
       }
